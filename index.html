@@ -1,0 +1,811 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>🌊 Nha Trang – Cam Ranh | Lịch Trình 3N2Đ</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Playfair+Display:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+  <style>
+    /* ===== RESET & VARIABLES ===== */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg:        #04091e;
+      --bg2:       #071228;
+      --bg3:       #0a1a38;
+      --cyan:      #00e5ff;
+      --cyan-dim:  rgba(0,229,255,.15);
+      --cyan-glow: rgba(0,229,255,.25);
+      --teal:      #00bcd4;
+      --coral:     #ff6b6b;
+      --gold:      #ffc94d;
+      --amber:     #ffb347;
+      --purple:    #ce93d8;
+      --green:     #81c784;
+      --pink:      #f48fb1;
+      --white:     #ffffff;
+      --w80:       rgba(255,255,255,.80);
+      --w60:       rgba(255,255,255,.60);
+      --w30:       rgba(255,255,255,.30);
+      --w10:       rgba(255,255,255,.10);
+      --w05:       rgba(255,255,255,.05);
+      --card-bdr:  rgba(0,229,255,.18);
+      --r:         18px;
+      --r-sm:      10px;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: linear-gradient(160deg, var(--bg) 0%, var(--bg2) 50%, var(--bg3) 100%);
+      color: var(--white);
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    ::-webkit-scrollbar { width: 5px; }
+    ::-webkit-scrollbar-track { background: var(--bg); }
+    ::-webkit-scrollbar-thumb { background: var(--teal); border-radius: 3px; }
+
+    /* ===== HERO ===== */
+    .hero {
+      position: relative;
+      min-height: 88vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      overflow: hidden;
+      padding: 3rem 1.5rem 5rem;
+    }
+
+    .hero-bg {
+      position: absolute; inset: 0;
+      background:
+        radial-gradient(ellipse 80% 60% at 50% 0%, rgba(0,229,255,.12) 0%, transparent 70%),
+        radial-gradient(ellipse 60% 50% at 80% 80%, rgba(255,107,107,.08) 0%, transparent 60%),
+        url('https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=1920&q=60') center/cover no-repeat;
+      filter: brightness(.22) saturate(1.6);
+      z-index: 0;
+    }
+
+    .hero-overlay {
+      position: absolute; inset: 0;
+      background: linear-gradient(to bottom,
+        rgba(4,9,30,0)   0%,
+        rgba(4,9,30,.35) 55%,
+        rgba(4,9,30,1)   100%);
+      z-index: 1;
+    }
+
+    /* Animated orbs */
+    .orb {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(60px);
+      animation: drift 12s ease-in-out infinite;
+      pointer-events: none;
+      z-index: 1;
+    }
+    .orb-1 { width:380px; height:380px; background:rgba(0,229,255,.06); top:-80px; left:-60px; animation-delay:0s; }
+    .orb-2 { width:260px; height:260px; background:rgba(255,107,107,.05); bottom:120px; right:-40px; animation-delay:-4s; }
+    .orb-3 { width:200px; height:200px; background:rgba(255,201,77,.04); top:40%; left:60%; animation-delay:-8s; }
+
+    @keyframes drift {
+      0%,100% { transform: translate(0,0) scale(1); }
+      33%      { transform: translate(30px,-25px) scale(1.05); }
+      66%      { transform: translate(-20px,20px) scale(.95); }
+    }
+
+    /* Floating particles */
+    .particles { position:absolute; inset:0; z-index:2; pointer-events:none; }
+    .p {
+      position: absolute;
+      background: var(--cyan);
+      border-radius: 50%;
+      animation: floatUp linear infinite;
+      opacity: 0;
+    }
+    @keyframes floatUp {
+      0%   { transform: translateY(0) scale(1); opacity: .7; }
+      80%  { opacity: .3; }
+      100% { transform: translateY(-120px) scale(.3); opacity: 0; }
+    }
+
+    .hero-content { position:relative; z-index:3; max-width:880px; }
+
+    .badge {
+      display: inline-flex; align-items: center; gap: 8px;
+      background: rgba(0,229,255,.12);
+      border: 1px solid rgba(0,229,255,.3);
+      border-radius: 50px; padding: 8px 22px;
+      font-size: .78rem; font-weight: 600;
+      letter-spacing: 2.5px; text-transform: uppercase; color: var(--cyan);
+      margin-bottom: 1.8rem;
+      animation: fadeDown .8s ease both;
+    }
+
+    .hero-title {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2.6rem, 7vw, 5.2rem);
+      font-weight: 700; line-height: 1.08;
+      margin-bottom: 1rem;
+      animation: fadeUp .8s ease .18s both;
+    }
+    .hero-title .gr {
+      background: linear-gradient(90deg, var(--cyan) 0%, var(--gold) 100%);
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .hero-sub {
+      font-size: 1.1rem; color: var(--w60);
+      margin-bottom: 2.8rem;
+      animation: fadeUp .8s ease .32s both;
+    }
+    .hero-sub em { color: var(--cyan); font-style: normal; font-weight: 600; }
+
+    .stats-row {
+      display: flex; gap: 1.2rem; justify-content: center; flex-wrap: wrap;
+      animation: fadeUp .8s ease .46s both;
+    }
+    .stat {
+      padding: .9rem 1.6rem; text-align: center;
+      background: rgba(255,255,255,.07);
+      backdrop-filter: blur(12px);
+      border: 1px solid var(--w10); border-radius: var(--r-sm);
+      transition: transform .25s, border-color .25s;
+    }
+    .stat:hover { transform: translateY(-4px); border-color: var(--cyan-dim); }
+    .stat-n {
+      font-size: 1.9rem; font-weight: 800; line-height: 1;
+      background: linear-gradient(90deg, var(--cyan), var(--gold));
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    .stat-l { font-size: .7rem; color: var(--w60); text-transform: uppercase; letter-spacing: 1.2px; margin-top: 3px; }
+
+    /* Wave divider */
+    .wave { position:absolute; bottom:-2px; left:0; right:0; z-index:4; line-height:0; }
+
+    /* ===== MAIN ===== */
+    .main { max-width: 1100px; margin: 0 auto; padding: 0 1.2rem 5rem; }
+
+    /* ===== ROUTE CARD ===== */
+    .route-card {
+      background: var(--w05);
+      border: 1px solid var(--card-bdr);
+      border-radius: var(--r);
+      padding: 2rem 1.5rem;
+      margin-bottom: 3rem;
+      backdrop-filter: blur(10px);
+    }
+    .section-heading {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.5rem; text-align: center; margin-bottom: 1.8rem;
+    }
+    .section-heading .gr {
+      background: linear-gradient(90deg, var(--cyan), var(--gold));
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .route-row {
+      display: flex; align-items: center; justify-content: center;
+      flex-wrap: wrap; gap: .8rem;
+    }
+    .rn {
+      text-align: center; padding: 1rem 1.4rem;
+      background: var(--w10);
+      border: 1px solid var(--card-bdr);
+      border-radius: var(--r-sm); min-width: 110px;
+      transition: background .25s, border-color .25s, transform .25s;
+    }
+    .rn:hover { background: rgba(0,229,255,.1); border-color: var(--cyan); transform: translateY(-3px); }
+    .rn-ico { font-size: 1.8rem; }
+    .rn-name { font-weight: 700; font-size: .9rem; margin-top: 4px; }
+    .rn-sub { font-size: .7rem; color: var(--w60); margin-top: 2px; }
+    .ra { font-size: 1.3rem; color: var(--cyan); animation: pulse 2s infinite; }
+    @keyframes pulse { 0%,100%{opacity:1} 50%{opacity:.4} }
+
+    /* ===== DAY NAV ===== */
+    .day-nav {
+      display: flex; gap: .9rem; justify-content: center;
+      flex-wrap: wrap; margin-bottom: 2.5rem;
+    }
+    .db {
+      padding: .7rem 1.8rem; border-radius: 50px;
+      border: 1px solid var(--card-bdr);
+      background: var(--w05); color: var(--w60);
+      cursor: pointer; font-family: 'Inter', sans-serif;
+      font-size: .88rem; font-weight: 500;
+      transition: all .28s; backdrop-filter: blur(8px);
+    }
+    .db:hover { border-color: var(--cyan); color: var(--cyan); background: var(--cyan-dim); transform: translateY(-2px); }
+    .db.active {
+      background: linear-gradient(135deg, rgba(0,229,255,.2), rgba(0,188,212,.15));
+      border-color: var(--cyan); color: var(--cyan);
+      box-shadow: 0 0 22px var(--cyan-glow);
+    }
+
+    /* ===== DAY SECTIONS ===== */
+    .ds { display: none; }
+    .ds.active { display: block; animation: fadeIn .4s ease; }
+
+    .day-header {
+      text-align: center; margin-bottom: 2.5rem;
+      padding: 1.8rem 2rem;
+      background: var(--w05);
+      border: 1px solid var(--card-bdr);
+      border-radius: var(--r);
+      backdrop-filter: blur(10px);
+    }
+    .day-title { font-family:'Playfair Display',serif; font-size:1.85rem; margin-bottom:.4rem; }
+    .day-date { color: var(--cyan); font-size: 1rem; font-weight: 500; }
+
+    /* ===== TIMELINE ===== */
+    .tl { position: relative; }
+    .tl::before {
+      content: '';
+      position: absolute; left: 88px; top: 10px; bottom: 10px;
+      width: 2px;
+      background: linear-gradient(to bottom,
+        transparent 0%, var(--cyan) 15%, var(--teal) 85%, transparent 100%);
+      opacity: .4;
+    }
+
+    .ti {
+      display: flex; gap: 1.4rem; margin-bottom: 1.4rem;
+      animation: slideIn .5s ease both;
+    }
+
+    .ti-time {
+      flex: 0 0 88px; text-align: right;
+      padding-top: 1.3rem;
+      font-size: .78rem; font-weight: 700;
+      color: var(--cyan); letter-spacing: .3px;
+      position: relative;
+    }
+    .ti-time::after {
+      content: '';
+      position: absolute; right: -20px; top: 50%;
+      transform: translateY(-50%);
+      width: 9px; height: 9px;
+      background: var(--cyan); border-radius: 50%;
+      border: 2px solid var(--bg);
+      box-shadow: 0 0 10px var(--cyan);
+    }
+
+    .tc {
+      flex: 1;
+      background: var(--w05);
+      border: 1px solid var(--card-bdr);
+      border-radius: var(--r);
+      overflow: hidden;
+      transition: transform .3s, border-color .3s, box-shadow .3s;
+      backdrop-filter: blur(8px);
+    }
+    .tc:hover {
+      transform: translateY(-5px);
+      border-color: rgba(0,229,255,.45);
+      box-shadow: 0 14px 40px rgba(0,0,0,.35), 0 0 22px rgba(0,229,255,.1);
+    }
+
+    /* Image wrapper */
+    .img-wrap { position: relative; overflow: hidden; height: 200px; }
+    .img-wrap img {
+      width: 100%; height: 100%; object-fit: cover; display: block;
+      transition: transform .55s ease;
+    }
+    .tc:hover .img-wrap img { transform: scale(1.07); }
+
+    .img-tag {
+      position: absolute; top: 10px; right: 10px;
+      background: rgba(0,0,0,.55); backdrop-filter: blur(6px);
+      border: 1px solid var(--w10); border-radius: 30px;
+      padding: 3px 12px; font-size: .7rem; color: var(--w60);
+    }
+
+    /* Image shimmer */
+    .img-wrap::before {
+      content: '';
+      position: absolute; inset: 0; z-index: 1;
+      background: linear-gradient(90deg, var(--w05) 25%, var(--w10) 50%, var(--w05) 75%);
+      background-size: 200% 100%;
+      animation: shimmer 1.6s infinite;
+    }
+    .img-wrap.ok::before { display: none; }
+    @keyframes shimmer { from{background-position:200% 0} to{background-position:-200% 0} }
+
+    /* No-image fallback */
+    .img-placeholder {
+      height: 60px; padding: .8rem 1.2rem;
+      background: linear-gradient(90deg, var(--w05), var(--w10), var(--w05));
+      display: flex; align-items: center;
+      font-size: 1.3rem;
+    }
+
+    .cb { padding: 1.1rem 1.4rem; }
+    .ct {
+      display: flex; align-items: center; gap: .7rem;
+      margin-bottom: .4rem;
+    }
+    .ci { font-size: 1.35rem; line-height: 1; }
+    .cn { font-size: 1rem; font-weight: 650; }
+    .cd { font-size: .83rem; color: var(--w60); line-height: 1.65; }
+
+    /* Type accent stripe */
+    .tc[data-t="landmark"] { border-left: 3px solid var(--gold); }
+    .tc[data-t="food"]     { border-left: 3px solid var(--coral); }
+    .tc[data-t="beach"]    { border-left: 3px solid var(--cyan); }
+    .tc[data-t="hotel"]    { border-left: 3px solid var(--amber); }
+    .tc[data-t="transit"]  { border-left: 3px solid var(--w30); }
+    .tc[data-t="nightlife"]{ border-left: 3px solid var(--purple); }
+    .tc[data-t="leisure"]  { border-left: 3px solid var(--green); }
+    .tc[data-t="shopping"] { border-left: 3px solid var(--pink); }
+    .tc[data-t="rest"]     { border-left: 3px solid var(--w10); }
+
+    /* ===== HIGHLIGHTS ===== */
+    .hl-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 1.3rem; margin-bottom: 3rem;
+    }
+    .hl-card {
+      position: relative; border-radius: var(--r);
+      overflow: hidden; aspect-ratio: 4/3; cursor: pointer;
+      transition: transform .3s, box-shadow .3s;
+    }
+    .hl-card:hover { transform: scale(1.03); box-shadow: 0 18px 50px rgba(0,0,0,.5); }
+    .hl-card img {
+      width: 100%; height: 100%; object-fit: cover;
+      transition: transform .5s;
+    }
+    .hl-card:hover img { transform: scale(1.1); }
+    .hl-over {
+      position: absolute; inset: 0;
+      background: linear-gradient(to top, rgba(0,0,0,.82) 0%, rgba(0,0,0,.1) 55%, transparent 100%);
+      display: flex; flex-direction: column; justify-content: flex-end;
+      padding: 1.4rem;
+    }
+    .hl-name { font-family:'Playfair Display',serif; font-size:1.15rem; font-weight:700; margin-bottom:.2rem; }
+    .hl-sub { font-size: .75rem; color: var(--w60); }
+
+    /* ===== TIPS CARD ===== */
+    .tips-card {
+      background: var(--w05); border: 1px solid var(--card-bdr);
+      border-radius: var(--r); padding: 2rem; margin-bottom: 3rem;
+      backdrop-filter: blur(10px);
+    }
+    .tips-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px,1fr)); gap: 1rem; margin-top: 1.2rem; }
+    .tip {
+      padding: 1rem 1.2rem;
+      background: var(--w05); border: 1px solid var(--w10);
+      border-radius: var(--r-sm);
+      display: flex; align-items: flex-start; gap: .8rem;
+    }
+    .tip-ico { font-size: 1.5rem; flex-shrink: 0; }
+    .tip-t { font-size: .82rem; font-weight: 600; margin-bottom: .2rem; }
+    .tip-d { font-size: .75rem; color: var(--w60); line-height: 1.5; }
+
+    /* ===== FOOTER ===== */
+    footer {
+      text-align: center; padding: 2.2rem 1rem;
+      border-top: 1px solid var(--w10);
+      color: var(--w30); font-size: .82rem;
+    }
+    footer .gr {
+      background: linear-gradient(90deg, var(--cyan), var(--gold));
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+      background-clip: text; font-weight: 700;
+    }
+    footer p + p { margin-top: .4rem; }
+
+    /* ===== ANIMATIONS ===== */
+    @keyframes fadeIn  { from{opacity:0} to{opacity:1} }
+    @keyframes fadeUp  { from{opacity:0;transform:translateY(22px)} to{opacity:1;transform:none} }
+    @keyframes fadeDown{ from{opacity:0;transform:translateY(-18px)} to{opacity:1;transform:none} }
+    @keyframes slideIn { from{opacity:0;transform:translateX(-18px)} to{opacity:1;transform:none} }
+
+    /* ===== SCROLL REVEAL ===== */
+    .reveal { opacity: 0; transform: translateY(20px); transition: opacity .6s ease, transform .6s ease; }
+    .reveal.visible { opacity: 1; transform: none; }
+
+    /* ===== RESPONSIVE ===== */
+    @media(max-width: 600px) {
+      .tl::before { left: 54px; }
+      .ti-time { flex: 0 0 54px; font-size: .7rem; }
+      .ti-time::after { right: -16px; width: 7px; height: 7px; }
+      .ti { gap: 1rem; }
+      .stats-row { gap: .7rem; }
+      .stat { padding: .7rem 1rem; }
+      .stat-n { font-size: 1.5rem; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ====== HERO ====== -->
+<header class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-overlay"></div>
+  <div class="orb orb-1"></div>
+  <div class="orb orb-2"></div>
+  <div class="orb orb-3"></div>
+  <div class="particles" id="pts"></div>
+
+  <div class="hero-content">
+    <div class="badge">✈️ &nbsp; HÀNH TRÌNH DU LỊCH 2026</div>
+
+    <h1 class="hero-title">
+      <span class="gr">Nha Trang</span><br>
+      &amp; Cam Ranh
+    </h1>
+
+    <p class="hero-sub">
+      📅 <em>28/04 – 30/04/2026</em> &nbsp;·&nbsp; 3 Ngày 2 Đêm &nbsp;·&nbsp; Hành trình biển xanh tuyệt đẹp
+    </p>
+
+    <div class="stats-row">
+      <div class="stat"><div class="stat-n">3</div><div class="stat-l">Ngày đi</div></div>
+      <div class="stat"><div class="stat-n">15+</div><div class="stat-l">Địa điểm</div></div>
+      <div class="stat"><div class="stat-n">2</div><div class="stat-l">Chuyến bay</div></div>
+      <div class="stat"><div class="stat-n">5★</div><div class="stat-l">Resort cao cấp</div></div>
+      <div class="stat"><div class="stat-n">~40km</div><div class="stat-l">HN → NT</div></div>
+    </div>
+  </div>
+
+  <div class="wave">
+    <svg viewBox="0 0 1440 90" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none" style="display:block;width:100%;height:90px;">
+      <path d="M0,45 C240,90 480,0 720,45 C900,75 1140,15 1440,45 L1440,90 L0,90 Z" fill="#04091e"/>
+    </svg>
+  </div>
+</header>
+
+<!-- ====== MAIN ====== -->
+<main class="main">
+
+  <!-- ROUTE MAP -->
+  <div class="route-card reveal">
+    <h3 class="section-heading">🗺️ <span class="gr">Bản Đồ Hành Trình</span></h3>
+    <div class="route-row">
+      <div class="rn">
+        <div class="rn-ico">🏙️</div>
+        <div class="rn-name">Hà Nội</div>
+        <div class="rn-sub">Xuất phát · 5:45</div>
+      </div>
+      <div class="ra">✈️ ──→</div>
+      <div class="rn">
+        <div class="rn-ico">🏖️</div>
+        <div class="rn-name">Nha Trang</div>
+        <div class="rn-sub">Ngày 1 & Sáng N2</div>
+      </div>
+      <div class="ra">🏍️ ──→</div>
+      <div class="rn">
+        <div class="rn-ico">🏝️</div>
+        <div class="rn-name">Cam Ranh</div>
+        <div class="rn-sub">Resort Radisson</div>
+      </div>
+      <div class="ra">✈️ ──→</div>
+      <div class="rn">
+        <div class="rn-ico">🏙️</div>
+        <div class="rn-name">Hà Nội</div>
+        <div class="rn-sub">Về nhà · 20:10</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- DAY NAVIGATION -->
+  <nav class="day-nav">
+    <button class="db active" onclick="showDay(0)">🌅 Ngày 1 · 28/04</button>
+    <button class="db" onclick="showDay(1)">🌊 Ngày 2 · 29/04</button>
+    <button class="db" onclick="showDay(2)">🏠 Ngày 3 · 30/04</button>
+  </nav>
+
+  <!-- TIMELINES -->
+  <div id="d0" class="ds active"></div>
+  <div id="d1" class="ds"></div>
+  <div id="d2" class="ds"></div>
+
+  <!-- HIGHLIGHTS -->
+  <h2 class="section-heading reveal" style="margin:2.5rem 0 1.5rem;">✨ <span class="gr">Điểm Nổi Bật</span> Chuyến Đi</h2>
+  <div class="hl-grid reveal">
+    <div class="hl-card">
+      <img src="https://images.unsplash.com/photo-1559592413-7cec4d0cae2b?auto=format&fit=crop&w=700&q=80" alt="Tháp Bà Po Nagar"
+           onerror="this.src='https://picsum.photos/seed/ponagar/700/525'">
+      <div class="hl-over">
+        <div class="hl-name">🏛️ Tháp Bà Po Nagar</div>
+        <div class="hl-sub">Di tích Chăm Pa ngàn năm tuổi</div>
+      </div>
+    </div>
+    <div class="hl-card">
+      <img src="https://images.unsplash.com/photo-1506905925346-21bda4d32df4?auto=format&fit=crop&w=700&q=80" alt="Biển Nha Trang"
+           onerror="this.src='https://picsum.photos/seed/nhatrang/700/525'">
+      <div class="hl-over">
+        <div class="hl-name">🏖️ Biển Nha Trang</div>
+        <div class="hl-sub">Một trong những vịnh biển đẹp nhất thế giới</div>
+      </div>
+    </div>
+    <div class="hl-card">
+      <img src="https://images.unsplash.com/photo-1571003123894-1f0594d2b5d9?auto=format&fit=crop&w=700&q=80" alt="Radisson Resort"
+           onerror="this.src='https://picsum.photos/seed/radisson/700/525'">
+      <div class="hl-over">
+        <div class="hl-name">🏝️ Radisson Blu Resort</div>
+        <div class="hl-sub">Khu nghỉ dưỡng 5★ sang trọng tại Cam Ranh</div>
+      </div>
+    </div>
+    <div class="hl-card">
+      <img src="https://images.unsplash.com/photo-1544551763-46a013bb70d5?auto=format&fit=crop&w=700&q=80" alt="Hải Sản"
+           onerror="this.src='https://picsum.photos/seed/seafood/700/525'">
+      <div class="hl-over">
+        <div class="hl-name">🦞 Ẩm Thực Biển</div>
+        <div class="hl-sub">Hải sản tươi ngon đặc sản miền biển</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- TRAVEL TIPS -->
+  <div class="tips-card reveal">
+    <h3 class="section-heading">💡 <span class="gr">Lưu Ý Chuyến Đi</span></h3>
+    <div class="tips-grid">
+      <div class="tip">
+        <div class="tip-ico">🌡️</div>
+        <div><div class="tip-t">Thời tiết</div><div class="tip-d">Tháng 4 tại Nha Trang nắng đẹp, nhiệt độ 27–33°C, ít mưa — lý tưởng cho tắm biển</div></div>
+      </div>
+      <div class="tip">
+        <div class="tip-ico">👗</div>
+        <div><div class="tip-t">Trang phục</div><div class="tip-d">Mặc nhẹ, thoáng mát. Mang đồ bơi, dép biển và kem chống nắng</div></div>
+      </div>
+      <div class="tip">
+        <div class="tip-ico">💰</div>
+        <div><div class="tip-t">Chi phí</div><div class="tip-d">Chuẩn bị tiền mặt cho chợ đêm, xe máy và ăn uống vỉa hè</div></div>
+      </div>
+      <div class="tip">
+        <div class="tip-ico">📱</div>
+        <div><div class="tip-t">Di chuyển</div><div class="tip-d">Grab hoặc taxi từ sân bay. Thuê xe máy để khám phá Nha Trang linh hoạt hơn</div></div>
+      </div>
+      <div class="tip">
+        <div class="tip-ico">🎒</div>
+        <div><div class="tip-t">Đồ mang theo</div><div class="tip-d">Thuốc say xe/tàu, túi chống nước, sạc dự phòng</div></div>
+      </div>
+      <div class="tip">
+        <div class="tip-ico">📸</div>
+        <div><div class="tip-t">Chụp ảnh</div><div class="tip-d">Buổi sáng sớm là thời điểm ánh sáng đẹp nhất cho ảnh biển và tháp Chăm</div></div>
+      </div>
+    </div>
+  </div>
+
+</main>
+
+<!-- FOOTER -->
+<footer>
+  <p>🌊 Nha Trang – Cam Ranh &nbsp;·&nbsp; 3N2Đ &nbsp;·&nbsp; Tháng 4 / 2026</p>
+  <p>Made with ❤️ by <span class="gr">Cao Đức</span></p>
+</footer>
+
+<script>
+/* ===== DATA ===== */
+const DAYS = [
+  {
+    label: "Ngày 1", emoji: "🌅",
+    date: "Thứ Ba · 28 tháng 4 năm 2026",
+    acts: [
+      { time:"5:45",   icon:"✈️", type:"transit",  title:"Cất cánh từ Hà Nội",
+        desc:"Khởi hành từ sân bay Nội Bài, bắt đầu hành trình khám phá thành phố biển Nha Trang xinh đẹp.",
+        img:"https://images.unsplash.com/photo-1436491865332-7a61a109cc05?auto=format&fit=crop&w=800&q=75",
+        tag:"✈️ Bay VN" },
+      { time:"7:35",   icon:"🛬", type:"transit",  title:"Hạ cánh tại Nha Trang",
+        desc:"Đặt chân xuống thành phố biển Nha Trang. Bầu trời trong xanh và hơi gió biển đón chào.",
+        img:null },
+      { time:"9:00",   icon:"🏨", type:"hotel",    title:"Về khách sạn · Gửi đồ · Thuê xe máy",
+        desc:"Nhận phòng hoặc gửi đồ, thuê xe máy để chủ động khám phá thành phố trong ngày đầu tiên.",
+        img:null },
+      { time:"10:00",  icon:"🏛️", type:"landmark", title:"Tháp Bà Po Nagar",
+        desc:"Tham quan quần thể tháp Chăm cổ kính từ thế kỷ 7–12, kiến trúc độc đáo và huyền bí, biểu tượng văn hóa đặc trưng của Nha Trang.",
+        img:"https://images.unsplash.com/photo-1555400038-63f5ba517a47?auto=format&fit=crop&w=800&q=75",
+        tag:"📍 Nha Trang" },
+      { time:"~11:00", icon:"🪨", type:"landmark", title:"Hòn Chồng",
+        desc:"Ngắm nhìn ghềnh đá thiên nhiên kỳ thú nằm sát mép biển, điểm check-in nổi tiếng của dân phượt.",
+        img:"https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=800&q=75",
+        tag:"📍 Ven biển" },
+      { time:"~11:30", icon:"⛩️", type:"landmark", title:"Chùa Long Sơn",
+        desc:"Viếng thăm ngôi chùa nổi tiếng với tượng Phật trắng ngồi trên đỉnh núi, biểu tượng tâm linh thiêng liêng của Nha Trang.",
+        img:"https://images.unsplash.com/photo-1599227572027-8f82b4a2c4fe?auto=format&fit=crop&w=800&q=75",
+        tag:"🏯 Tâm linh" },
+      { time:"12:00",  icon:"🍚", type:"food",     title:"Ăn trưa: Cơm Gà & Nem Nướng",
+        desc:"Thưởng thức cơm gà xé thơm ngon và nem nướng giòn rụm — hai đặc sản không thể bỏ qua khi đến Nha Trang.",
+        img:"https://images.unsplash.com/photo-1498654896293-37aacf113fd9?auto=format&fit=crop&w=800&q=75",
+        tag:"🍴 Đặc sản" },
+      { time:"13:00",  icon:"💤", type:"rest",     title:"Về phòng nghỉ ngơi",
+        desc:"Nạp lại năng lượng sau buổi sáng khám phá, chuẩn bị cho buổi chiều tắm biển sảng khoái.",
+        img:null },
+      { time:"15:00",  icon:"🌊", type:"beach",    title:"Ra biển Nha Trang",
+        desc:"Thư giãn và tắm biển tại bãi biển Nha Trang nổi tiếng thế giới — làn nước trong xanh, bờ cát trắng mịn trải dài 6km.",
+        img:"https://images.unsplash.com/photo-1510414842594-a61c69b5ae57?auto=format&fit=crop&w=800&q=75",
+        tag:"🏖️ Bãi biển" },
+      { time:"18:00",  icon:"🚿", type:"rest",     title:"Về khách sạn tắm rửa",
+        desc:"Nghỉ ngơi và chuẩn bị cho bữa tối hải sản đặc sắc.",
+        img:null },
+      { time:"19:00",  icon:"🦐", type:"food",     title:"Ăn tối: Hải Sản tươi sống",
+        desc:"Thưởng thức bữa tối hải sản tươi ngon tại nhà hàng ven biển — tôm hùm, cua, mực, sò điệp nướng thơm lừng.",
+        img:"https://images.unsplash.com/photo-1534482421-64566f976cfa?auto=format&fit=crop&w=800&q=75",
+        tag:"🦞 Hải sản" },
+      { time:"20:30",  icon:"🌙", type:"nightlife", title:"Chợ Đêm & Z Beach Cafe",
+        desc:"Dạo chợ đêm sầm uất, mua sắm đặc sản và lưu niệm. Kết thúc đêm tại Z Beach Cafe với nhạc sống và view biển đêm lãng mạn.",
+        img:"https://images.unsplash.com/photo-1528360983277-13d401cdc186?auto=format&fit=crop&w=800&q=75",
+        tag:"🌃 Đêm Nha Trang" },
+    ]
+  },
+  {
+    label: "Ngày 2", emoji: "🌊",
+    date: "Thứ Tư · 29 tháng 4 năm 2026",
+    acts: [
+      { time:"8:00–9:00", icon:"🍜", type:"food",     title:"Ăn sáng: Bánh Canh Chả Cá",
+        desc:"Khởi đầu ngày mới với tô bánh canh chả cá Nha Trang nóng hổi, đậm đà — đặc sản sáng không nên bỏ lỡ.",
+        img:"https://images.unsplash.com/photo-1569050467447-ce54b3bbc37d?auto=format&fit=crop&w=800&q=75",
+        tag:"🍜 Bữa sáng" },
+      { time:"9:00",      icon:"⛰️", type:"landmark", title:"Đèo Lương Sơn & Hang Heo",
+        desc:"Chinh phục đèo Lương Sơn với cảnh núi non hùng vĩ, rồi khám phá hang Heo bí ẩn với hàng trăm nhũ đá kỳ ảo.",
+        img:"https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=800&q=75",
+        tag:"⛰️ Thiên nhiên" },
+      { time:"~10:30",    icon:"🏖️", type:"beach",    title:"Marina Beach",
+        desc:"Khám phá bãi biển Marina hoang sơ và đẹp mê hồn — nước biển trong vắt như pha lê, cát trắng tinh mịn, rất ít người.",
+        img:"https://images.unsplash.com/photo-1548574505-5e239809ee19?auto=format&fit=crop&w=800&q=75",
+        tag:"🏖️ Hoang sơ" },
+      { time:"12:00",     icon:"🍽️", type:"food",     title:"Ăn trưa",
+        desc:"Nghỉ ngơi và thưởng thức bữa trưa tại nhà hàng địa phương với các món đặc sản miền biển.",
+        img:null },
+      { time:"~12:30",    icon:"🛒", type:"shopping",  title:"Chợ Địa Phương",
+        desc:"Ghé thăm chợ địa phương — mua đặc sản, tôm khô, mực khô, yến sào và đồ lưu niệm xinh xắn.",
+        img:"https://images.unsplash.com/photo-1555400038-63f5ba517a47?auto=format&fit=crop&w=800&q=75",
+        tag:"🛒 Mua sắm" },
+      { time:"13:00",     icon:"🚕", type:"transit",   title:"Taxi về Cam Ranh",
+        desc:"Di chuyển từ Nha Trang đến Cam Ranh (khoảng 40km, ~45 phút). Bắt đầu phần sang trọng của chuyến đi.",
+        img:null },
+      { time:"14:00",     icon:"🌟", type:"hotel",     title:"Check-in Radisson Blu Resort ★★★★★",
+        desc:"Nhận phòng tại khu nghỉ dưỡng Radisson Blu 5 sao — một trong những resort đẳng cấp nhất tại bờ biển Cam Ranh.",
+        img:"https://images.unsplash.com/photo-1582719508461-905c673771fd?auto=format&fit=crop&w=800&q=75",
+        tag:"🏨 5 sao" },
+      { time:"15:00",     icon:"🌊", type:"beach",     title:"Ra biển Cam Ranh",
+        desc:"Tắm biển tại bãi biển riêng tư của resort, nước biển trong xanh không tì vết, vắng người và yên bình tuyệt đối.",
+        img:"https://images.unsplash.com/photo-1537953773345-d172ccf13cf1?auto=format&fit=crop&w=800&q=75",
+        tag:"🌊 Biển riêng" },
+      { time:"17:00",     icon:"🍹", type:"food",      title:"Cocktail & Bánh Ngọt Miễn Phí",
+        desc:"Tận hưởng welcome drink — cocktail nhiệt đới và bánh ngọt complimentary tại sky lounge nhìn ra biển hoàng hôn.",
+        img:"https://images.unsplash.com/photo-1514362545857-3bc16c4c7d1b?auto=format&fit=crop&w=800&q=75",
+        tag:"🍹 Free amenity" },
+      { time:"18:00",     icon:"🚿", type:"rest",      title:"Về phòng tắm rửa & thư giãn",
+        desc:"Nghỉ ngơi trong căn phòng sang trọng nhìn ra biển, chuẩn bị cho bữa tối fine-dining.",
+        img:null },
+      { time:"19:00",     icon:"🍽️", type:"food",      title:"Ăn tối tại Nhà Hàng Resort",
+        desc:"Thưởng thức bữa tối fine-dining tại nhà hàng resort với tầm nhìn ra biển đêm lung linh huyền ảo.",
+        img:"https://images.unsplash.com/photo-1414235077428-338989a2e8c0?auto=format&fit=crop&w=800&q=75",
+        tag:"🍷 Fine dining" },
+    ]
+  },
+  {
+    label: "Ngày 3", emoji: "🏠",
+    date: "Thứ Năm · 30 tháng 4 năm 2026",
+    acts: [
+      { time:"8:00",   icon:"🍳", type:"food",    title:"Ăn sáng Buffet tại Resort",
+        desc:"Thưởng thức buffet sáng đẳng cấp 5 sao với hàng chục lựa chọn Á–Âu, view biển buổi sáng đẹp mê mẩn.",
+        img:"https://images.unsplash.com/photo-1556909114-f6e7ad7d3136?auto=format&fit=crop&w=800&q=75",
+        tag:"🍳 Buffet" },
+      { time:"9:00",   icon:"📸", type:"leisure", title:"Chụp ảnh tự do",
+        desc:"Khám phá khuôn viên resort rộng lớn và ghi lại những khoảnh khắc đẹp — từ sân vườn nhiệt đới đến bãi biển lúc bình minh.",
+        img:"https://images.unsplash.com/photo-1499793983690-e29da59ef1c2?auto=format&fit=crop&w=800&q=75",
+        tag:"📸 Check-in" },
+      { time:"10:00",  icon:"🏊", type:"leisure", title:"Bể Bơi Vô Cực (Infinity Pool)",
+        desc:"Thư giãn và bơi lội tại hồ bơi vô cực tuyệt đẹp nhìn ra biển rộng — trải nghiệm không thể quên tại Cam Ranh.",
+        img:"https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?auto=format&fit=crop&w=800&q=75",
+        tag:"🏊 Infinity pool" },
+      { time:"12:00",  icon:"🧳", type:"hotel",   title:"Check-out & Gửi đồ",
+        desc:"Trả phòng nhưng gửi lại hành lý để tiếp tục tận hưởng resort cho đến khi ra sân bay.",
+        img:null },
+      { time:"12:30",  icon:"🍱", type:"food",    title:"Ăn trưa cuối chuyến",
+        desc:"Bữa trưa cuối cùng — tận hưởng từng khoảnh khắc trước khi lên đường trở về.",
+        img:null },
+      { time:"14:00",  icon:"🎯", type:"leisure", title:"Vui chơi tự do trong Resort",
+        desc:"Khám phá các tiện ích còn lại: beach volleyball, kayak, spa, gym — hoặc đơn giản là nằm thư giãn ngắm biển.",
+        img:"https://images.unsplash.com/photo-1520250497591-112f2f40a3f4?auto=format&fit=crop&w=800&q=75",
+        tag:"🎯 Tự do" },
+      { time:"17:00",  icon:"🚗", type:"transit", title:"Ra sân bay Cam Ranh",
+        desc:"Di chuyển từ resort đến sân bay quốc tế Cam Ranh, gói ghém những kỷ niệm đẹp trở về nhà.",
+        img:null },
+      { time:"18:20",  icon:"✈️", type:"transit", title:"Bay về Hà Nội",
+        desc:"Lên máy bay trở về Hà Nội, mang theo đầy ắp kỷ niệm và tâm hồn được nạp đầy năng lượng.",
+        img:"https://images.unsplash.com/photo-1477959858617-67f85cf4f1df?auto=format&fit=crop&w=800&q=75",
+        tag:"✈️ Bay về" },
+      { time:"20:10",  icon:"🏠", type:"transit", title:"Hạ cánh tại Hà Nội · Kết thúc hành trình",
+        desc:"An toàn về đến Thủ đô. Kết thúc hành trình 3N2Đ đáng nhớ tại Nha Trang – Cam Ranh. Hẹn gặp lại lần sau! 🌊",
+        img:null },
+    ]
+  }
+];
+
+/* ===== RENDER ===== */
+function renderAll() {
+  DAYS.forEach((day, di) => {
+    const sec = document.getElementById(`d${di}`);
+
+    let html = `
+      <div class="day-header">
+        <div class="day-title">${day.emoji} ${day.label}</div>
+        <div class="day-date">${day.date}</div>
+      </div>
+      <div class="tl">
+    `;
+
+    day.acts.forEach((a, ai) => {
+      const hasImg = !!a.img;
+      const delay = ai * 0.06;
+      html += `
+        <div class="ti" style="animation-delay:${delay}s">
+          <div class="ti-time">${a.time}</div>
+          <div class="tc" data-t="${a.type}">
+            ${hasImg ? `
+              <div class="img-wrap" id="iw-${di}-${ai}">
+                <img src="${a.img}" alt="${a.title}" loading="lazy"
+                     onload="document.getElementById('iw-${di}-${ai}').classList.add('ok')"
+                     onerror="this.closest('.img-wrap').style.display='none'">
+                ${a.tag ? `<div class="img-tag">${a.tag}</div>` : ''}
+              </div>` : ''}
+            <div class="cb">
+              <div class="ct">
+                <span class="ci">${a.icon}</span>
+                <span class="cn">${a.title}</span>
+              </div>
+              <p class="cd">${a.desc}</p>
+            </div>
+          </div>
+        </div>
+      `;
+    });
+
+    html += '</div>';
+    sec.innerHTML = html;
+  });
+}
+
+function showDay(idx) {
+  document.querySelectorAll('.ds').forEach((s, i) => s.classList.toggle('active', i === idx));
+  document.querySelectorAll('.db').forEach((b, i) => b.classList.toggle('active', i === idx));
+}
+
+/* ===== PARTICLES ===== */
+function spawnParticles() {
+  const c = document.getElementById('pts');
+  for (let i = 0; i < 22; i++) {
+    const p = document.createElement('div');
+    const s = 2 + Math.random() * 4;
+    p.className = 'p';
+    p.style.cssText = `
+      left:${Math.random()*100}%;
+      bottom:${Math.random()*60+5}%;
+      width:${s}px; height:${s}px;
+      animation-duration:${4+Math.random()*6}s;
+      animation-delay:${Math.random()*6}s;
+      opacity:0;
+    `;
+    c.appendChild(p);
+  }
+}
+
+/* ===== SCROLL REVEAL ===== */
+function initReveal() {
+  const obs = new IntersectionObserver(entries => {
+    entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+  }, { threshold: 0.1 });
+  document.querySelectorAll('.reveal').forEach(el => obs.observe(el));
+}
+
+/* ===== INIT ===== */
+renderAll();
+spawnParticles();
+document.addEventListener('DOMContentLoaded', initReveal);
+setTimeout(initReveal, 100);
+</script>
+</body>
+</html>
