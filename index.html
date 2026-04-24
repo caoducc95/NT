@@ -3,809 +3,1202 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>🌊 Nha Trang – Cam Ranh | Lịch Trình 3N2Đ</title>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Playfair+Display:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
-  <style>
-    /* ===== RESET & VARIABLES ===== */
-    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  <title>Nhật Ký Hành Trình · Nha Trang &amp; Cam Ranh 2026</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400;1,700&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400;1,600&family=Dancing+Script:wght@400;500;700&family=Special+Elite&display=swap" rel="stylesheet">
 
+  <style>
+    /* ================================================
+       CSS VARIABLES — VINTAGE PALETTE
+    ================================================ */
     :root {
-      --bg:        #04091e;
-      --bg2:       #071228;
-      --bg3:       #0a1a38;
-      --cyan:      #00e5ff;
-      --cyan-dim:  rgba(0,229,255,.15);
-      --cyan-glow: rgba(0,229,255,.25);
-      --teal:      #00bcd4;
-      --coral:     #ff6b6b;
-      --gold:      #ffc94d;
-      --amber:     #ffb347;
-      --purple:    #ce93d8;
-      --green:     #81c784;
-      --pink:      #f48fb1;
-      --white:     #ffffff;
-      --w80:       rgba(255,255,255,.80);
-      --w60:       rgba(255,255,255,.60);
-      --w30:       rgba(255,255,255,.30);
-      --w10:       rgba(255,255,255,.10);
-      --w05:       rgba(255,255,255,.05);
-      --card-bdr:  rgba(0,229,255,.18);
-      --r:         18px;
-      --r-sm:      10px;
+      --parchment:      #F2E0B6;
+      --parchment-mid:  #E8D49E;
+      --parchment-dark: #D4BC82;
+      --paper:          #FBF5E6;
+      --cream:          #FFFBF0;
+      --brown-dark:     #2E1B0E;
+      --brown-mid:      #5C3317;
+      --brown-light:    #8B5E3C;
+      --gold:           #B8933A;
+      --gold-light:     #D4AC5A;
+      --gold-pale:      #E8D090;
+      --sepia:          #7B3F1A;
+      --moss:           #4A6741;
+      --moss-light:     #6B8F5E;
+      --red-stamp:      #8B1A1A;
+      --ink:            #1E120A;
+      --shadow-warm:    rgba(46, 27, 14, 0.18);
+      --shadow-deep:    rgba(46, 27, 14, 0.35);
     }
 
+    /* ================================================
+       RESET & BASE
+    ================================================ */
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
     html { scroll-behavior: smooth; }
 
     body {
-      font-family: 'Inter', sans-serif;
-      background: linear-gradient(160deg, var(--bg) 0%, var(--bg2) 50%, var(--bg3) 100%);
-      color: var(--white);
-      min-height: 100vh;
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      background-color: var(--parchment);
+      color: var(--brown-dark);
       overflow-x: hidden;
+      position: relative;
     }
 
-    ::-webkit-scrollbar { width: 5px; }
-    ::-webkit-scrollbar-track { background: var(--bg); }
-    ::-webkit-scrollbar-thumb { background: var(--teal); border-radius: 3px; }
+    /* Grain texture over everything */
+    body::after {
+      content: '';
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 9998;
+      opacity: 0.45;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='250' height='250'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.78' numOctaves='4' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='250' height='250' filter='url(%23g)' opacity='0.07'/%3E%3C/svg%3E");
+    }
 
-    /* ===== HERO ===== */
+    /* ================================================
+       HERO
+    ================================================ */
     .hero {
       position: relative;
-      min-height: 88vh;
+      min-height: 100vh;
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      text-align: center;
+      padding: 80px 24px 100px;
       overflow: hidden;
-      padding: 3rem 1.5rem 5rem;
-    }
-
-    .hero-bg {
-      position: absolute; inset: 0;
       background:
-        radial-gradient(ellipse 80% 60% at 50% 0%, rgba(0,229,255,.12) 0%, transparent 70%),
-        radial-gradient(ellipse 60% 50% at 80% 80%, rgba(255,107,107,.08) 0%, transparent 60%),
-        url('https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=1920&q=60') center/cover no-repeat;
-      filter: brightness(.22) saturate(1.6);
-      z-index: 0;
+        radial-gradient(ellipse at 15% 85%, rgba(184,147,58,0.22) 0%, transparent 55%),
+        radial-gradient(ellipse at 85% 15%, rgba(123,63,26,0.16) 0%, transparent 55%),
+        radial-gradient(ellipse at 50% 50%, rgba(242,224,182,0.5) 0%, transparent 80%),
+        linear-gradient(160deg, #DCC88A 0%, #F2E0B6 35%, #EDD898 70%, #D4BC82 100%);
     }
 
-    .hero-overlay {
-      position: absolute; inset: 0;
-      background: linear-gradient(to bottom,
-        rgba(4,9,30,0)   0%,
-        rgba(4,9,30,.35) 55%,
-        rgba(4,9,30,1)   100%);
-      z-index: 1;
-    }
-
-    /* Animated orbs */
-    .orb {
+    /* Map-grid watermark */
+    .hero::before {
+      content: '';
       position: absolute;
-      border-radius: 50%;
-      filter: blur(60px);
-      animation: drift 12s ease-in-out infinite;
+      inset: 0;
       pointer-events: none;
-      z-index: 1;
-    }
-    .orb-1 { width:380px; height:380px; background:rgba(0,229,255,.06); top:-80px; left:-60px; animation-delay:0s; }
-    .orb-2 { width:260px; height:260px; background:rgba(255,107,107,.05); bottom:120px; right:-40px; animation-delay:-4s; }
-    .orb-3 { width:200px; height:200px; background:rgba(255,201,77,.04); top:40%; left:60%; animation-delay:-8s; }
-
-    @keyframes drift {
-      0%,100% { transform: translate(0,0) scale(1); }
-      33%      { transform: translate(30px,-25px) scale(1.05); }
-      66%      { transform: translate(-20px,20px) scale(.95); }
+      opacity: 0.07;
+      background-image:
+        repeating-linear-gradient(0deg, var(--gold) 0, var(--gold) 1px, transparent 1px, transparent 60px),
+        repeating-linear-gradient(90deg, var(--gold) 0, var(--gold) 1px, transparent 1px, transparent 60px);
     }
 
-    /* Floating particles */
-    .particles { position:absolute; inset:0; z-index:2; pointer-events:none; }
-    .p {
+    /* Compass top-right */
+    .compass-deco {
       position: absolute;
-      background: var(--cyan);
-      border-radius: 50%;
-      animation: floatUp linear infinite;
+      opacity: 0.18;
+      animation: slowSpin 90s linear infinite;
+    }
+    .compass-deco.tr { top: 32px; right: 48px; width: 130px; height: 130px; }
+    .compass-deco.bl { bottom: 48px; left: 40px; width: 80px; height: 80px; animation-direction: reverse; }
+
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      text-align: center;
+      max-width: 820px;
+      width: 100%;
+    }
+
+    .hero-eyebrow {
+      font-family: 'Special Elite', cursive;
+      font-size: 0.8rem;
+      letter-spacing: 7px;
+      text-transform: uppercase;
+      color: var(--brown-mid);
+      margin-bottom: 18px;
       opacity: 0;
-    }
-    @keyframes floatUp {
-      0%   { transform: translateY(0) scale(1); opacity: .7; }
-      80%  { opacity: .3; }
-      100% { transform: translateY(-120px) scale(.3); opacity: 0; }
+      animation: riseUp 1s ease 0.2s forwards;
     }
 
-    .hero-content { position:relative; z-index:3; max-width:880px; }
-
-    .badge {
-      display: inline-flex; align-items: center; gap: 8px;
-      background: rgba(0,229,255,.12);
-      border: 1px solid rgba(0,229,255,.3);
-      border-radius: 50px; padding: 8px 22px;
-      font-size: .78rem; font-weight: 600;
-      letter-spacing: 2.5px; text-transform: uppercase; color: var(--cyan);
-      margin-bottom: 1.8rem;
-      animation: fadeDown .8s ease both;
+    .ornament-row {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      margin: 14px 0;
+      opacity: 0;
+      animation: riseUp 1s ease 0.4s forwards;
     }
+    .orn-line {
+      flex: 1;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, var(--gold), transparent);
+    }
+    .orn-diamond {
+      width: 7px; height: 7px;
+      background: var(--gold);
+      transform: rotate(45deg);
+      flex-shrink: 0;
+    }
+    .orn-diamond.small { width: 4px; height: 4px; }
 
     .hero-title {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: clamp(3rem, 9vw, 6.5rem);
+      font-weight: 700;
+      color: var(--brown-dark);
+      line-height: 1.05;
+      letter-spacing: -1px;
+      margin: 6px 0;
+      opacity: 0;
+      animation: riseUp 1s ease 0.55s forwards;
+    }
+    .hero-title em {
+      font-style: italic;
+      color: var(--sepia);
+      display: block;
+      font-size: 0.75em;
+    }
+
+    .hero-tagline {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(1.1rem, 2.5vw, 1.55rem);
+      font-style: italic;
+      color: var(--brown-mid);
+      margin: 10px 0 22px;
+      opacity: 0;
+      animation: riseUp 1s ease 0.75s forwards;
+    }
+
+    .date-seal {
+      display: inline-block;
+      border: 2px solid var(--sepia);
+      padding: 10px 36px;
+      font-family: 'Special Elite', cursive;
+      font-size: 0.95rem;
+      letter-spacing: 5px;
+      color: var(--sepia);
+      background: rgba(251,245,230,0.6);
+      box-shadow: 3px 3px 0 var(--gold-pale), inset 0 0 20px rgba(184,147,58,0.08);
+      margin: 16px 0;
+      opacity: 0;
+      animation: riseUp 1s ease 0.95s forwards;
+    }
+
+    .route-line {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      margin-top: 28px;
+      font-family: 'Special Elite', cursive;
+      font-size: 0.82rem;
+      letter-spacing: 2px;
+      color: var(--brown-mid);
+      opacity: 0;
+      animation: riseUp 1s ease 1.1s forwards;
+      flex-wrap: wrap;
+    }
+    .route-city { color: var(--sepia); font-weight: bold; font-size: 0.9rem; }
+    .route-dash {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      color: var(--gold);
+      font-size: 1.1rem;
+    }
+    .route-dots { width: 28px; height: 0; border-top: 1.5px dashed var(--gold); }
+
+    .scroll-cue {
+      position: absolute;
+      bottom: 28px;
+      left: 50%;
+      transform: translateX(-50%);
+      font-family: 'Special Elite', cursive;
+      font-size: 0.7rem;
+      letter-spacing: 5px;
+      text-transform: uppercase;
+      color: var(--brown-mid);
+      opacity: 0.55;
+      animation: floatBob 2.5s ease-in-out infinite;
+    }
+
+    /* ================================================
+       STATS STRIP
+    ================================================ */
+    .stats-strip {
+      background: var(--sepia);
+      display: flex;
+      justify-content: center;
+      align-items: stretch;
+    }
+    .stat-item {
+      flex: 1;
+      max-width: 230px;
+      padding: 22px 24px;
+      text-align: center;
+      border-right: 1px solid rgba(212,172,90,0.28);
+    }
+    .stat-item:last-child { border-right: none; }
+    .stat-num {
+      display: block;
       font-family: 'Playfair Display', serif;
-      font-size: clamp(2.6rem, 7vw, 5.2rem);
-      font-weight: 700; line-height: 1.08;
-      margin-bottom: 1rem;
-      animation: fadeUp .8s ease .18s both;
+      font-size: 2.2rem;
+      font-weight: 700;
+      color: var(--gold-light);
+      line-height: 1;
     }
-    .hero-title .gr {
-      background: linear-gradient(90deg, var(--cyan) 0%, var(--gold) 100%);
-      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
-      background-clip: text;
-    }
-
-    .hero-sub {
-      font-size: 1.1rem; color: var(--w60);
-      margin-bottom: 2.8rem;
-      animation: fadeUp .8s ease .32s both;
-    }
-    .hero-sub em { color: var(--cyan); font-style: normal; font-weight: 600; }
-
-    .stats-row {
-      display: flex; gap: 1.2rem; justify-content: center; flex-wrap: wrap;
-      animation: fadeUp .8s ease .46s both;
-    }
-    .stat {
-      padding: .9rem 1.6rem; text-align: center;
-      background: rgba(255,255,255,.07);
-      backdrop-filter: blur(12px);
-      border: 1px solid var(--w10); border-radius: var(--r-sm);
-      transition: transform .25s, border-color .25s;
-    }
-    .stat:hover { transform: translateY(-4px); border-color: var(--cyan-dim); }
-    .stat-n {
-      font-size: 1.9rem; font-weight: 800; line-height: 1;
-      background: linear-gradient(90deg, var(--cyan), var(--gold));
-      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
-      background-clip: text;
-    }
-    .stat-l { font-size: .7rem; color: var(--w60); text-transform: uppercase; letter-spacing: 1.2px; margin-top: 3px; }
-
-    /* Wave divider */
-    .wave { position:absolute; bottom:-2px; left:0; right:0; z-index:4; line-height:0; }
-
-    /* ===== MAIN ===== */
-    .main { max-width: 1100px; margin: 0 auto; padding: 0 1.2rem 5rem; }
-
-    /* ===== ROUTE CARD ===== */
-    .route-card {
-      background: var(--w05);
-      border: 1px solid var(--card-bdr);
-      border-radius: var(--r);
-      padding: 2rem 1.5rem;
-      margin-bottom: 3rem;
-      backdrop-filter: blur(10px);
-    }
-    .section-heading {
-      font-family: 'Playfair Display', serif;
-      font-size: 1.5rem; text-align: center; margin-bottom: 1.8rem;
-    }
-    .section-heading .gr {
-      background: linear-gradient(90deg, var(--cyan), var(--gold));
-      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
-      background-clip: text;
+    .stat-lbl {
+      display: block;
+      font-family: 'Special Elite', cursive;
+      font-size: 0.7rem;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: var(--parchment-mid);
+      margin-top: 6px;
+      opacity: 0.85;
     }
 
-    .route-row {
-      display: flex; align-items: center; justify-content: center;
-      flex-wrap: wrap; gap: .8rem;
-    }
-    .rn {
-      text-align: center; padding: 1rem 1.4rem;
-      background: var(--w10);
-      border: 1px solid var(--card-bdr);
-      border-radius: var(--r-sm); min-width: 110px;
-      transition: background .25s, border-color .25s, transform .25s;
-    }
-    .rn:hover { background: rgba(0,229,255,.1); border-color: var(--cyan); transform: translateY(-3px); }
-    .rn-ico { font-size: 1.8rem; }
-    .rn-name { font-weight: 700; font-size: .9rem; margin-top: 4px; }
-    .rn-sub { font-size: .7rem; color: var(--w60); margin-top: 2px; }
-    .ra { font-size: 1.3rem; color: var(--cyan); animation: pulse 2s infinite; }
-    @keyframes pulse { 0%,100%{opacity:1} 50%{opacity:.4} }
-
-    /* ===== DAY NAV ===== */
-    .day-nav {
-      display: flex; gap: .9rem; justify-content: center;
-      flex-wrap: wrap; margin-bottom: 2.5rem;
-    }
-    .db {
-      padding: .7rem 1.8rem; border-radius: 50px;
-      border: 1px solid var(--card-bdr);
-      background: var(--w05); color: var(--w60);
-      cursor: pointer; font-family: 'Inter', sans-serif;
-      font-size: .88rem; font-weight: 500;
-      transition: all .28s; backdrop-filter: blur(8px);
-    }
-    .db:hover { border-color: var(--cyan); color: var(--cyan); background: var(--cyan-dim); transform: translateY(-2px); }
-    .db.active {
-      background: linear-gradient(135deg, rgba(0,229,255,.2), rgba(0,188,212,.15));
-      border-color: var(--cyan); color: var(--cyan);
-      box-shadow: 0 0 22px var(--cyan-glow);
+    /* ================================================
+       JOURNEY CONTAINER
+    ================================================ */
+    .journey {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 70px 24px 50px;
     }
 
-    /* ===== DAY SECTIONS ===== */
-    .ds { display: none; }
-    .ds.active { display: block; animation: fadeIn .4s ease; }
-
-    .day-header {
-      text-align: center; margin-bottom: 2.5rem;
-      padding: 1.8rem 2rem;
-      background: var(--w05);
-      border: 1px solid var(--card-bdr);
-      border-radius: var(--r);
-      backdrop-filter: blur(10px);
+    /* ================================================
+       DAY SECTION
+    ================================================ */
+    .day-section {
+      position: relative;
+      background:
+        radial-gradient(ellipse at 0% 0%, rgba(212,172,90,0.12) 0%, transparent 45%),
+        radial-gradient(ellipse at 100% 100%, rgba(184,147,58,0.09) 0%, transparent 45%),
+        rgba(251, 245, 230, 0.72);
+      border: 1px solid rgba(184,147,58,0.28);
+      border-radius: 2px;
+      padding: 44px 48px;
+      margin-bottom: 56px;
+      box-shadow:
+        0 4px 24px var(--shadow-warm),
+        0 1px 0 rgba(255,255,255,0.6) inset,
+        0 -1px 0 rgba(184,147,58,0.15) inset;
     }
-    .day-title { font-family:'Playfair Display',serif; font-size:1.85rem; margin-bottom:.4rem; }
-    .day-date { color: var(--cyan); font-size: 1rem; font-weight: 500; }
 
-    /* ===== TIMELINE ===== */
-    .tl { position: relative; }
-    .tl::before {
+    /* Subtle torn-edge top */
+    .day-section::before {
       content: '';
-      position: absolute; left: 88px; top: 10px; bottom: 10px;
-      width: 2px;
-      background: linear-gradient(to bottom,
-        transparent 0%, var(--cyan) 15%, var(--teal) 85%, transparent 100%);
-      opacity: .4;
+      position: absolute;
+      top: -1px; left: 0; right: 0; height: 3px;
+      background: linear-gradient(90deg, transparent, var(--gold-pale), var(--gold), var(--gold-pale), transparent);
+      opacity: 0.7;
     }
 
-    .ti {
-      display: flex; gap: 1.4rem; margin-bottom: 1.4rem;
-      animation: slideIn .5s ease both;
-    }
-
-    .ti-time {
-      flex: 0 0 88px; text-align: right;
-      padding-top: 1.3rem;
-      font-size: .78rem; font-weight: 700;
-      color: var(--cyan); letter-spacing: .3px;
+    /* ================================================
+       DAY HEADER
+    ================================================ */
+    .day-header {
+      display: flex;
+      align-items: flex-end;
+      gap: 28px;
+      padding-bottom: 28px;
+      margin-bottom: 36px;
+      border-bottom: 1px solid var(--parchment-dark);
       position: relative;
     }
-    .ti-time::after {
+    .day-header::after {
       content: '';
-      position: absolute; right: -20px; top: 50%;
-      transform: translateY(-50%);
-      width: 9px; height: 9px;
-      background: var(--cyan); border-radius: 50%;
-      border: 2px solid var(--bg);
-      box-shadow: 0 0 10px var(--cyan);
+      position: absolute;
+      bottom: -1px; left: 0; right: 0;
+      height: 1px;
+      background: linear-gradient(90deg, var(--gold), transparent);
+      opacity: 0.5;
     }
 
-    .tc {
-      flex: 1;
-      background: var(--w05);
-      border: 1px solid var(--card-bdr);
-      border-radius: var(--r);
-      overflow: hidden;
-      transition: transform .3s, border-color .3s, box-shadow .3s;
-      backdrop-filter: blur(8px);
+    .day-stamp {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      border: 2.5px double var(--red-stamp);
+      padding: 12px 16px;
+      transform: rotate(-2.5deg);
+      background: rgba(255,255,255,0.55);
+      box-shadow: 2px 3px 0 rgba(139,26,26,0.15);
+      min-width: 86px;
+      flex-shrink: 0;
+      transition: transform 0.3s ease;
     }
-    .tc:hover {
-      transform: translateY(-5px);
-      border-color: rgba(0,229,255,.45);
-      box-shadow: 0 14px 40px rgba(0,0,0,.35), 0 0 22px rgba(0,229,255,.1);
+    .day-stamp:hover { transform: rotate(0deg); }
+    .stamp-label {
+      font-family: 'Special Elite', cursive;
+      font-size: 0.6rem;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: var(--red-stamp);
+      opacity: 0.85;
     }
-
-    /* Image wrapper */
-    .img-wrap { position: relative; overflow: hidden; height: 200px; }
-    .img-wrap img {
-      width: 100%; height: 100%; object-fit: cover; display: block;
-      transition: transform .55s ease;
+    .stamp-num {
+      font-family: 'Playfair Display', serif;
+      font-size: 2.5rem;
+      font-weight: 700;
+      color: var(--red-stamp);
+      line-height: 1;
     }
-    .tc:hover .img-wrap img { transform: scale(1.07); }
-
-    .img-tag {
-      position: absolute; top: 10px; right: 10px;
-      background: rgba(0,0,0,.55); backdrop-filter: blur(6px);
-      border: 1px solid var(--w10); border-radius: 30px;
-      padding: 3px 12px; font-size: .7rem; color: var(--w60);
-    }
-
-    /* Image shimmer */
-    .img-wrap::before {
-      content: '';
-      position: absolute; inset: 0; z-index: 1;
-      background: linear-gradient(90deg, var(--w05) 25%, var(--w10) 50%, var(--w05) 75%);
-      background-size: 200% 100%;
-      animation: shimmer 1.6s infinite;
-    }
-    .img-wrap.ok::before { display: none; }
-    @keyframes shimmer { from{background-position:200% 0} to{background-position:-200% 0} }
-
-    /* No-image fallback */
-    .img-placeholder {
-      height: 60px; padding: .8rem 1.2rem;
-      background: linear-gradient(90deg, var(--w05), var(--w10), var(--w05));
-      display: flex; align-items: center;
-      font-size: 1.3rem;
+    .stamp-date {
+      font-family: 'Special Elite', cursive;
+      font-size: 0.68rem;
+      letter-spacing: 2px;
+      color: var(--sepia);
+      margin-top: 3px;
     }
 
-    .cb { padding: 1.1rem 1.4rem; }
-    .ct {
-      display: flex; align-items: center; gap: .7rem;
-      margin-bottom: .4rem;
+    .day-title-group { flex: 1; }
+    .day-overtitle {
+      font-family: 'Special Elite', cursive;
+      font-size: 0.72rem;
+      letter-spacing: 4px;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 4px;
     }
-    .ci { font-size: 1.35rem; line-height: 1; }
-    .cn { font-size: 1rem; font-weight: 650; }
-    .cd { font-size: .83rem; color: var(--w60); line-height: 1.65; }
+    .day-title {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2rem, 5vw, 3.6rem);
+      font-weight: 700;
+      font-style: italic;
+      color: var(--brown-dark);
+      line-height: 1;
+    }
+    .day-subtitle {
+      font-family: 'Dancing Script', cursive;
+      font-size: 1.35rem;
+      color: var(--moss);
+      margin-top: 8px;
+    }
 
-    /* Type accent stripe */
-    .tc[data-t="landmark"] { border-left: 3px solid var(--gold); }
-    .tc[data-t="food"]     { border-left: 3px solid var(--coral); }
-    .tc[data-t="beach"]    { border-left: 3px solid var(--cyan); }
-    .tc[data-t="hotel"]    { border-left: 3px solid var(--amber); }
-    .tc[data-t="transit"]  { border-left: 3px solid var(--w30); }
-    .tc[data-t="nightlife"]{ border-left: 3px solid var(--purple); }
-    .tc[data-t="leisure"]  { border-left: 3px solid var(--green); }
-    .tc[data-t="shopping"] { border-left: 3px solid var(--pink); }
-    .tc[data-t="rest"]     { border-left: 3px solid var(--w10); }
+    /* Vintage badge */
+    .day-badge {
+      margin-left: auto;
+      border: 1px solid var(--gold);
+      padding: 6px 14px;
+      font-family: 'Special Elite', cursive;
+      font-size: 0.68rem;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--sepia);
+      background: rgba(212,172,90,0.1);
+      text-align: center;
+      align-self: center;
+      flex-shrink: 0;
+    }
 
-    /* ===== HIGHLIGHTS ===== */
-    .hl-grid {
+    /* ================================================
+       DAY CONTENT GRID
+    ================================================ */
+    .day-body {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-      gap: 1.3rem; margin-bottom: 3rem;
+      grid-template-columns: 1fr 380px;
+      gap: 48px;
+      align-items: start;
     }
-    .hl-card {
-      position: relative; border-radius: var(--r);
-      overflow: hidden; aspect-ratio: 4/3; cursor: pointer;
-      transition: transform .3s, box-shadow .3s;
-    }
-    .hl-card:hover { transform: scale(1.03); box-shadow: 0 18px 50px rgba(0,0,0,.5); }
-    .hl-card img {
-      width: 100%; height: 100%; object-fit: cover;
-      transition: transform .5s;
-    }
-    .hl-card:hover img { transform: scale(1.1); }
-    .hl-over {
-      position: absolute; inset: 0;
-      background: linear-gradient(to top, rgba(0,0,0,.82) 0%, rgba(0,0,0,.1) 55%, transparent 100%);
-      display: flex; flex-direction: column; justify-content: flex-end;
-      padding: 1.4rem;
-    }
-    .hl-name { font-family:'Playfair Display',serif; font-size:1.15rem; font-weight:700; margin-bottom:.2rem; }
-    .hl-sub { font-size: .75rem; color: var(--w60); }
 
-    /* ===== TIPS CARD ===== */
-    .tips-card {
-      background: var(--w05); border: 1px solid var(--card-bdr);
-      border-radius: var(--r); padding: 2rem; margin-bottom: 3rem;
-      backdrop-filter: blur(10px);
+    /* ================================================
+       TIMELINE
+    ================================================ */
+    .timeline {
+      position: relative;
+      padding-left: 4px;
     }
-    .tips-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px,1fr)); gap: 1rem; margin-top: 1.2rem; }
-    .tip {
-      padding: 1rem 1.2rem;
-      background: var(--w05); border: 1px solid var(--w10);
-      border-radius: var(--r-sm);
-      display: flex; align-items: flex-start; gap: .8rem;
+    .timeline::before {
+      content: '';
+      position: absolute;
+      left: 18px;
+      top: 16px;
+      bottom: 16px;
+      width: 1.5px;
+      background: repeating-linear-gradient(
+        to bottom,
+        var(--gold) 0, var(--gold) 7px,
+        transparent 7px, transparent 14px
+      );
     }
-    .tip-ico { font-size: 1.5rem; flex-shrink: 0; }
-    .tip-t { font-size: .82rem; font-weight: 600; margin-bottom: .2rem; }
-    .tip-d { font-size: .75rem; color: var(--w60); line-height: 1.5; }
 
-    /* ===== FOOTER ===== */
-    footer {
-      text-align: center; padding: 2.2rem 1rem;
-      border-top: 1px solid var(--w10);
-      color: var(--w30); font-size: .82rem;
+    .t-entry {
+      position: relative;
+      padding: 0 0 26px 52px;
+      opacity: 0;
+      transform: translateX(-16px);
+      transition: opacity 0.55s ease, transform 0.55s ease;
     }
-    footer .gr {
-      background: linear-gradient(90deg, var(--cyan), var(--gold));
-      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
-      background-clip: text; font-weight: 700;
+    .t-entry.vis { opacity: 1; transform: translateX(0); }
+
+    /* Timeline dot */
+    .t-entry::before {
+      content: '';
+      position: absolute;
+      left: 11px;
+      top: 7px;
+      width: 15px; height: 15px;
+      border-radius: 50%;
+      background: var(--parchment);
+      border: 2px solid var(--gold);
+      z-index: 1;
     }
-    footer p + p { margin-top: .4rem; }
+    .t-entry.highlight::before {
+      background: var(--sepia);
+      border-color: var(--gold-light);
+      box-shadow: 0 0 0 3px rgba(184,147,58,0.2);
+    }
 
-    /* ===== ANIMATIONS ===== */
-    @keyframes fadeIn  { from{opacity:0} to{opacity:1} }
-    @keyframes fadeUp  { from{opacity:0;transform:translateY(22px)} to{opacity:1;transform:none} }
-    @keyframes fadeDown{ from{opacity:0;transform:translateY(-18px)} to{opacity:1;transform:none} }
-    @keyframes slideIn { from{opacity:0;transform:translateX(-18px)} to{opacity:1;transform:none} }
+    /* Highlighted card */
+    .t-entry.highlight {
+      background: rgba(184,147,58,0.07);
+      border-left: 2px solid var(--gold);
+      padding-left: 20px;
+      margin-left: 30px;
+      border-radius: 0 3px 3px 0;
+      padding-right: 14px;
+      padding-top: 10px;
+      padding-bottom: 14px;
+      margin-bottom: 12px;
+    }
+    .t-entry.highlight::before {
+      left: -20px;
+    }
 
-    /* ===== SCROLL REVEAL ===== */
-    .reveal { opacity: 0; transform: translateY(20px); transition: opacity .6s ease, transform .6s ease; }
-    .reveal.visible { opacity: 1; transform: none; }
+    .t-time {
+      font-family: 'Special Elite', cursive;
+      font-size: 0.78rem;
+      letter-spacing: 2px;
+      color: var(--gold);
+      margin-bottom: 3px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .t-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.08rem;
+      font-weight: 600;
+      color: var(--brown-dark);
+      margin-bottom: 4px;
+    }
+    .t-desc {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.02rem;
+      font-style: italic;
+      color: var(--brown-light);
+      line-height: 1.65;
+    }
 
-    /* ===== RESPONSIVE ===== */
-    @media(max-width: 600px) {
-      .tl::before { left: 54px; }
-      .ti-time { flex: 0 0 54px; font-size: .7rem; }
-      .ti-time::after { right: -16px; width: 7px; height: 7px; }
-      .ti { gap: 1rem; }
-      .stats-row { gap: .7rem; }
-      .stat { padding: .7rem 1rem; }
-      .stat-n { font-size: 1.5rem; }
+    /* ================================================
+       PHOTO GRID — POLAROIDS
+    ================================================ */
+    .photo-col {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 28px;
+    }
+    .photo-row {
+      display: flex;
+      justify-content: center;
+      gap: 18px;
+      flex-wrap: wrap;
+    }
+
+    .polaroid {
+      background: #FAFAF3;
+      padding: 9px 9px 36px;
+      box-shadow: 3px 4px 10px rgba(0,0,0,0.22), 0 0 0 1px rgba(0,0,0,0.06);
+      transform: rotate(var(--r, 0deg));
+      transition: transform 0.35s ease, box-shadow 0.35s ease;
+      cursor: pointer;
+      opacity: 0;
+      filter: drop-shadow(0 2px 4px rgba(0,0,0,0.15));
+    }
+    .polaroid.vis {
+      opacity: 1;
+      animation: polaroidIn 0.5s ease forwards;
+    }
+    .polaroid:hover {
+      transform: rotate(0deg) scale(1.07) translateY(-6px) !important;
+      box-shadow: 8px 14px 28px rgba(0,0,0,0.28), 0 0 0 1px rgba(0,0,0,0.06);
+      z-index: 20;
+    }
+    .polaroid img {
+      display: block;
+      object-fit: cover;
+      filter: sepia(0.25) contrast(1.05) brightness(0.96) saturate(0.9);
+    }
+    .pol-sm img  { width: 160px; height: 118px; }
+    .pol-md img  { width: 185px; height: 138px; }
+    .pol-lg img  { width: 240px; height: 170px; }
+    .pol-sm { max-width: 178px; }
+    .pol-md { max-width: 203px; }
+    .pol-lg { max-width: 258px; }
+
+    .pol-caption {
+      font-family: 'Dancing Script', cursive;
+      font-size: 0.95rem;
+      color: var(--brown-mid);
+      text-align: center;
+      margin-top: 8px;
+      padding: 0 4px;
+      line-height: 1.3;
+    }
+
+    /* ================================================
+       SECTION DIVIDER
+    ================================================ */
+    .divider {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 18px;
+      margin: 8px 0 56px;
+      color: var(--gold);
+    }
+    .div-line {
+      flex: 1;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, var(--gold-pale), var(--gold), var(--gold-pale), transparent);
+    }
+    .div-orn { font-size: 1.5rem; letter-spacing: 8px; }
+
+    /* ================================================
+       FOOTER
+    ================================================ */
+    .footer {
+      background: var(--brown-dark);
+      color: var(--parchment-mid);
+      padding: 68px 24px 48px;
+      text-align: center;
+    }
+    .footer-seal {
+      width: 80px; height: 80px;
+      margin: 0 auto 28px;
+      opacity: 0.6;
+    }
+    .footer-quote {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(1.15rem, 2.5vw, 1.5rem);
+      font-style: italic;
+      color: var(--gold-light);
+      max-width: 580px;
+      margin: 0 auto 24px;
+      line-height: 1.7;
+    }
+    .footer-route {
+      font-family: 'Special Elite', cursive;
+      font-size: 0.78rem;
+      letter-spacing: 4px;
+      text-transform: uppercase;
+      color: var(--parchment-dark);
+      opacity: 0.65;
+      margin-bottom: 32px;
+    }
+    .footer-hr {
+      width: 80px; height: 1px;
+      background: var(--gold);
+      margin: 24px auto;
+      opacity: 0.4;
+    }
+    .made-by {
+      font-family: 'Dancing Script', cursive;
+      font-size: 1.6rem;
+      color: var(--gold-light);
+      letter-spacing: 1px;
+    }
+
+    /* ================================================
+       ANIMATIONS
+    ================================================ */
+    @keyframes riseUp {
+      from { opacity: 0; transform: translateY(22px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes slowSpin {
+      from { transform: rotate(0deg); }
+      to   { transform: rotate(360deg); }
+    }
+    @keyframes floatBob {
+      0%, 100% { transform: translateX(-50%) translateY(0); }
+      50%       { transform: translateX(-50%) translateY(-9px); }
+    }
+    @keyframes polaroidIn {
+      from { opacity: 0; transform: rotate(var(--r, 0deg)) scale(0.88) translateY(18px); }
+      to   { opacity: 1; transform: rotate(var(--r, 0deg)) scale(1) translateY(0); }
+    }
+
+    /* ================================================
+       RESPONSIVE
+    ================================================ */
+    @media (max-width: 900px) {
+      .day-body { grid-template-columns: 1fr; }
+      .day-section { padding: 32px 24px; }
+      .day-badge { display: none; }
+      .compass-deco.bl { display: none; }
+    }
+    @media (max-width: 600px) {
+      .hero { min-height: 92vh; padding: 60px 16px 80px; }
+      .compass-deco { display: none; }
+      .stats-strip { flex-wrap: wrap; }
+      .stat-item { min-width: 33.3%; border-bottom: 1px solid rgba(212,172,90,0.2); }
+      .day-header { flex-wrap: wrap; gap: 16px; }
+      .day-title { font-size: 2.2rem; }
+      .journey { padding: 44px 14px 40px; }
     }
   </style>
 </head>
 <body>
 
-<!-- ====== HERO ====== -->
+<!-- ============================================================
+     HERO
+============================================================ -->
 <header class="hero">
-  <div class="hero-bg"></div>
-  <div class="hero-overlay"></div>
-  <div class="orb orb-1"></div>
-  <div class="orb orb-2"></div>
-  <div class="orb orb-3"></div>
-  <div class="particles" id="pts"></div>
+
+  <!-- Compass decorations -->
+  <svg class="compass-deco tr" viewBox="0 0 200 200" fill="none" xmlns="http://www.w3.org/2000/svg" color="#7B3F1A">
+    <circle cx="100" cy="100" r="92" stroke="currentColor" stroke-width="1.5"/>
+    <circle cx="100" cy="100" r="68" stroke="currentColor" stroke-width="1" stroke-dasharray="4 9"/>
+    <circle cx="100" cy="100" r="42" stroke="currentColor" stroke-width="1"/>
+    <line x1="100" y1="8"   x2="100" y2="192" stroke="currentColor" stroke-width="1"/>
+    <line x1="8"   y1="100" x2="192" y2="100" stroke="currentColor" stroke-width="1"/>
+    <line x1="35"  y1="35"  x2="165" y2="165" stroke="currentColor" stroke-width="0.6" stroke-dasharray="3 7"/>
+    <line x1="165" y1="35"  x2="35"  y2="165" stroke="currentColor" stroke-width="0.6" stroke-dasharray="3 7"/>
+    <polygon points="100,10 95,100 100,72 105,100" fill="currentColor"/>
+    <polygon points="100,190 95,100 100,128 105,100" fill="currentColor" opacity="0.4"/>
+    <polygon points="190,100 100,95 128,100 100,105" fill="currentColor" opacity="0.4"/>
+    <polygon points="10,100 100,95 72,100 100,105"  fill="currentColor" opacity="0.6"/>
+    <text x="100" y="27"  text-anchor="middle" font-size="15" font-family="Georgia" font-weight="bold" fill="currentColor">N</text>
+    <text x="100" y="183" text-anchor="middle" font-size="12" font-family="Georgia" fill="currentColor">S</text>
+    <text x="178" y="105" text-anchor="middle" font-size="12" font-family="Georgia" fill="currentColor">E</text>
+    <text x="20"  y="105" text-anchor="middle" font-size="12" font-family="Georgia" fill="currentColor">W</text>
+    <circle cx="100" cy="100" r="7" fill="currentColor"/>
+  </svg>
+
+  <svg class="compass-deco bl" viewBox="0 0 200 200" fill="none" xmlns="http://www.w3.org/2000/svg" color="#7B3F1A">
+    <circle cx="100" cy="100" r="92" stroke="currentColor" stroke-width="1.5"/>
+    <circle cx="100" cy="100" r="68" stroke="currentColor" stroke-width="1" stroke-dasharray="4 9"/>
+    <circle cx="100" cy="100" r="42" stroke="currentColor" stroke-width="1"/>
+    <line x1="100" y1="8"   x2="100" y2="192" stroke="currentColor" stroke-width="1"/>
+    <line x1="8"   y1="100" x2="192" y2="100" stroke="currentColor" stroke-width="1"/>
+    <polygon points="100,10 95,100 100,72 105,100" fill="currentColor"/>
+    <polygon points="100,190 95,100 100,128 105,100" fill="currentColor" opacity="0.4"/>
+    <circle cx="100" cy="100" r="7" fill="currentColor"/>
+  </svg>
 
   <div class="hero-content">
-    <div class="badge">✈️ &nbsp; HÀNH TRÌNH DU LỊCH 2026</div>
+    <p class="hero-eyebrow">✦ &nbsp; Nhật Ký Hành Trình &nbsp; ✦</p>
+
+    <div class="ornament-row">
+      <div class="orn-line"></div>
+      <div class="orn-diamond"></div>
+      <div class="orn-diamond small" style="margin: 0 4px"></div>
+      <div class="orn-diamond"></div>
+      <div class="orn-line"></div>
+    </div>
 
     <h1 class="hero-title">
-      <span class="gr">Nha Trang</span><br>
-      &amp; Cam Ranh
+      Nha Trang
+      <em>&amp; Cam Ranh</em>
     </h1>
 
-    <p class="hero-sub">
-      📅 <em>28/04 – 30/04/2026</em> &nbsp;·&nbsp; 3 Ngày 2 Đêm &nbsp;·&nbsp; Hành trình biển xanh tuyệt đẹp
-    </p>
+    <p class="hero-tagline">Ba ngày hai đêm bên bờ biển xanh ngọc bích phương Nam</p>
 
-    <div class="stats-row">
-      <div class="stat"><div class="stat-n">3</div><div class="stat-l">Ngày đi</div></div>
-      <div class="stat"><div class="stat-n">15+</div><div class="stat-l">Địa điểm</div></div>
-      <div class="stat"><div class="stat-n">2</div><div class="stat-l">Chuyến bay</div></div>
-      <div class="stat"><div class="stat-n">5★</div><div class="stat-l">Resort cao cấp</div></div>
-      <div class="stat"><div class="stat-n">~40km</div><div class="stat-l">HN → NT</div></div>
+    <div class="ornament-row" style="animation-delay:0.9s">
+      <div class="orn-line"></div>
+      <div class="orn-diamond"></div>
+      <div class="orn-line"></div>
+    </div>
+
+    <div class="date-seal">28 &mdash; 30 &nbsp; Tháng 4, &nbsp; 2026</div>
+
+    <div class="route-line">
+      <span class="route-city">HÀ NỘI</span>
+      <div class="route-dash"><div class="route-dots"></div>✈<div class="route-dots"></div></div>
+      <span class="route-city">NHA TRANG</span>
+      <div class="route-dash"><div class="route-dots"></div>›<div class="route-dots"></div></div>
+      <span class="route-city">CAM RANH</span>
+      <div class="route-dash"><div class="route-dots"></div>✈<div class="route-dots"></div></div>
+      <span class="route-city">HÀ NỘI</span>
     </div>
   </div>
 
-  <div class="wave">
-    <svg viewBox="0 0 1440 90" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none" style="display:block;width:100%;height:90px;">
-      <path d="M0,45 C240,90 480,0 720,45 C900,75 1140,15 1440,45 L1440,90 L0,90 Z" fill="#04091e"/>
-    </svg>
-  </div>
+  <div class="scroll-cue">▼ &nbsp; Khám Phá Hành Trình &nbsp; ▼</div>
 </header>
 
-<!-- ====== MAIN ====== -->
-<main class="main">
-
-  <!-- ROUTE MAP -->
-  <div class="route-card reveal">
-    <h3 class="section-heading">🗺️ <span class="gr">Bản Đồ Hành Trình</span></h3>
-    <div class="route-row">
-      <div class="rn">
-        <div class="rn-ico">🏙️</div>
-        <div class="rn-name">Hà Nội</div>
-        <div class="rn-sub">Xuất phát · 5:45</div>
-      </div>
-      <div class="ra">✈️ ──→</div>
-      <div class="rn">
-        <div class="rn-ico">🏖️</div>
-        <div class="rn-name">Nha Trang</div>
-        <div class="rn-sub">Ngày 1 & Sáng N2</div>
-      </div>
-      <div class="ra">🏍️ ──→</div>
-      <div class="rn">
-        <div class="rn-ico">🏝️</div>
-        <div class="rn-name">Cam Ranh</div>
-        <div class="rn-sub">Resort Radisson</div>
-      </div>
-      <div class="ra">✈️ ──→</div>
-      <div class="rn">
-        <div class="rn-ico">🏙️</div>
-        <div class="rn-name">Hà Nội</div>
-        <div class="rn-sub">Về nhà · 20:10</div>
-      </div>
-    </div>
+<!-- ============================================================
+     STATS STRIP
+============================================================ -->
+<section class="stats-strip">
+  <div class="stat-item">
+    <span class="stat-num">3</span>
+    <span class="stat-lbl">Ngày Hành Trình</span>
   </div>
-
-  <!-- DAY NAVIGATION -->
-  <nav class="day-nav">
-    <button class="db active" onclick="showDay(0)">🌅 Ngày 1 · 28/04</button>
-    <button class="db" onclick="showDay(1)">🌊 Ngày 2 · 29/04</button>
-    <button class="db" onclick="showDay(2)">🏠 Ngày 3 · 30/04</button>
-  </nav>
-
-  <!-- TIMELINES -->
-  <div id="d0" class="ds active"></div>
-  <div id="d1" class="ds"></div>
-  <div id="d2" class="ds"></div>
-
-  <!-- HIGHLIGHTS -->
-  <h2 class="section-heading reveal" style="margin:2.5rem 0 1.5rem;">✨ <span class="gr">Điểm Nổi Bật</span> Chuyến Đi</h2>
-  <div class="hl-grid reveal">
-    <div class="hl-card">
-      <img src="https://images.unsplash.com/photo-1559592413-7cec4d0cae2b?auto=format&fit=crop&w=700&q=80" alt="Tháp Bà Po Nagar"
-           onerror="this.src='https://picsum.photos/seed/ponagar/700/525'">
-      <div class="hl-over">
-        <div class="hl-name">🏛️ Tháp Bà Po Nagar</div>
-        <div class="hl-sub">Di tích Chăm Pa ngàn năm tuổi</div>
-      </div>
-    </div>
-    <div class="hl-card">
-      <img src="https://images.unsplash.com/photo-1506905925346-21bda4d32df4?auto=format&fit=crop&w=700&q=80" alt="Biển Nha Trang"
-           onerror="this.src='https://picsum.photos/seed/nhatrang/700/525'">
-      <div class="hl-over">
-        <div class="hl-name">🏖️ Biển Nha Trang</div>
-        <div class="hl-sub">Một trong những vịnh biển đẹp nhất thế giới</div>
-      </div>
-    </div>
-    <div class="hl-card">
-      <img src="https://images.unsplash.com/photo-1571003123894-1f0594d2b5d9?auto=format&fit=crop&w=700&q=80" alt="Radisson Resort"
-           onerror="this.src='https://picsum.photos/seed/radisson/700/525'">
-      <div class="hl-over">
-        <div class="hl-name">🏝️ Radisson Blu Resort</div>
-        <div class="hl-sub">Khu nghỉ dưỡng 5★ sang trọng tại Cam Ranh</div>
-      </div>
-    </div>
-    <div class="hl-card">
-      <img src="https://images.unsplash.com/photo-1544551763-46a013bb70d5?auto=format&fit=crop&w=700&q=80" alt="Hải Sản"
-           onerror="this.src='https://picsum.photos/seed/seafood/700/525'">
-      <div class="hl-over">
-        <div class="hl-name">🦞 Ẩm Thực Biển</div>
-        <div class="hl-sub">Hải sản tươi ngon đặc sản miền biển</div>
-      </div>
-    </div>
+  <div class="stat-item">
+    <span class="stat-num">2</span>
+    <span class="stat-lbl">Đêm Nghỉ Dưỡng</span>
   </div>
-
-  <!-- TRAVEL TIPS -->
-  <div class="tips-card reveal">
-    <h3 class="section-heading">💡 <span class="gr">Lưu Ý Chuyến Đi</span></h3>
-    <div class="tips-grid">
-      <div class="tip">
-        <div class="tip-ico">🌡️</div>
-        <div><div class="tip-t">Thời tiết</div><div class="tip-d">Tháng 4 tại Nha Trang nắng đẹp, nhiệt độ 27–33°C, ít mưa — lý tưởng cho tắm biển</div></div>
-      </div>
-      <div class="tip">
-        <div class="tip-ico">👗</div>
-        <div><div class="tip-t">Trang phục</div><div class="tip-d">Mặc nhẹ, thoáng mát. Mang đồ bơi, dép biển và kem chống nắng</div></div>
-      </div>
-      <div class="tip">
-        <div class="tip-ico">💰</div>
-        <div><div class="tip-t">Chi phí</div><div class="tip-d">Chuẩn bị tiền mặt cho chợ đêm, xe máy và ăn uống vỉa hè</div></div>
-      </div>
-      <div class="tip">
-        <div class="tip-ico">📱</div>
-        <div><div class="tip-t">Di chuyển</div><div class="tip-d">Grab hoặc taxi từ sân bay. Thuê xe máy để khám phá Nha Trang linh hoạt hơn</div></div>
-      </div>
-      <div class="tip">
-        <div class="tip-ico">🎒</div>
-        <div><div class="tip-t">Đồ mang theo</div><div class="tip-d">Thuốc say xe/tàu, túi chống nước, sạc dự phòng</div></div>
-      </div>
-      <div class="tip">
-        <div class="tip-ico">📸</div>
-        <div><div class="tip-t">Chụp ảnh</div><div class="tip-d">Buổi sáng sớm là thời điểm ánh sáng đẹp nhất cho ảnh biển và tháp Chăm</div></div>
-      </div>
-    </div>
+  <div class="stat-item">
+    <span class="stat-num">2</span>
+    <span class="stat-lbl">Thành Phố Biển</span>
   </div>
+</section>
 
-</main>
+<!-- ============================================================
+     MAIN JOURNEY
+============================================================ -->
+<main class="journey">
 
-<!-- FOOTER -->
-<footer>
-  <p>🌊 Nha Trang – Cam Ranh &nbsp;·&nbsp; 3N2Đ &nbsp;·&nbsp; Tháng 4 / 2026</p>
-  <p>Made with ❤️ by <span class="gr">Cao Đức</span></p>
-</footer>
-
-<script>
-/* ===== DATA ===== */
-const DAYS = [
-  {
-    label: "Ngày 1", emoji: "🌅",
-    date: "Thứ Ba · 28 tháng 4 năm 2026",
-    acts: [
-      { time:"5:45",   icon:"✈️", type:"transit",  title:"Cất cánh từ Hà Nội",
-        desc:"Khởi hành từ sân bay Nội Bài, bắt đầu hành trình khám phá thành phố biển Nha Trang xinh đẹp.",
-        img:"https://images.unsplash.com/photo-1436491865332-7a61a109cc05?auto=format&fit=crop&w=800&q=75",
-        tag:"✈️ Bay VN" },
-      { time:"7:35",   icon:"🛬", type:"transit",  title:"Hạ cánh tại Nha Trang",
-        desc:"Đặt chân xuống thành phố biển Nha Trang. Bầu trời trong xanh và hơi gió biển đón chào.",
-        img:null },
-      { time:"9:00",   icon:"🏨", type:"hotel",    title:"Về khách sạn · Gửi đồ · Thuê xe máy",
-        desc:"Nhận phòng hoặc gửi đồ, thuê xe máy để chủ động khám phá thành phố trong ngày đầu tiên.",
-        img:null },
-      { time:"10:00",  icon:"🏛️", type:"landmark", title:"Tháp Bà Po Nagar",
-        desc:"Tham quan quần thể tháp Chăm cổ kính từ thế kỷ 7–12, kiến trúc độc đáo và huyền bí, biểu tượng văn hóa đặc trưng của Nha Trang.",
-        img:"https://images.unsplash.com/photo-1555400038-63f5ba517a47?auto=format&fit=crop&w=800&q=75",
-        tag:"📍 Nha Trang" },
-      { time:"~11:00", icon:"🪨", type:"landmark", title:"Hòn Chồng",
-        desc:"Ngắm nhìn ghềnh đá thiên nhiên kỳ thú nằm sát mép biển, điểm check-in nổi tiếng của dân phượt.",
-        img:"https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=800&q=75",
-        tag:"📍 Ven biển" },
-      { time:"~11:30", icon:"⛩️", type:"landmark", title:"Chùa Long Sơn",
-        desc:"Viếng thăm ngôi chùa nổi tiếng với tượng Phật trắng ngồi trên đỉnh núi, biểu tượng tâm linh thiêng liêng của Nha Trang.",
-        img:"https://images.unsplash.com/photo-1599227572027-8f82b4a2c4fe?auto=format&fit=crop&w=800&q=75",
-        tag:"🏯 Tâm linh" },
-      { time:"12:00",  icon:"🍚", type:"food",     title:"Ăn trưa: Cơm Gà & Nem Nướng",
-        desc:"Thưởng thức cơm gà xé thơm ngon và nem nướng giòn rụm — hai đặc sản không thể bỏ qua khi đến Nha Trang.",
-        img:"https://images.unsplash.com/photo-1498654896293-37aacf113fd9?auto=format&fit=crop&w=800&q=75",
-        tag:"🍴 Đặc sản" },
-      { time:"13:00",  icon:"💤", type:"rest",     title:"Về phòng nghỉ ngơi",
-        desc:"Nạp lại năng lượng sau buổi sáng khám phá, chuẩn bị cho buổi chiều tắm biển sảng khoái.",
-        img:null },
-      { time:"15:00",  icon:"🌊", type:"beach",    title:"Ra biển Nha Trang",
-        desc:"Thư giãn và tắm biển tại bãi biển Nha Trang nổi tiếng thế giới — làn nước trong xanh, bờ cát trắng mịn trải dài 6km.",
-        img:"https://images.unsplash.com/photo-1510414842594-a61c69b5ae57?auto=format&fit=crop&w=800&q=75",
-        tag:"🏖️ Bãi biển" },
-      { time:"18:00",  icon:"🚿", type:"rest",     title:"Về khách sạn tắm rửa",
-        desc:"Nghỉ ngơi và chuẩn bị cho bữa tối hải sản đặc sắc.",
-        img:null },
-      { time:"19:00",  icon:"🦐", type:"food",     title:"Ăn tối: Hải Sản tươi sống",
-        desc:"Thưởng thức bữa tối hải sản tươi ngon tại nhà hàng ven biển — tôm hùm, cua, mực, sò điệp nướng thơm lừng.",
-        img:"https://images.unsplash.com/photo-1534482421-64566f976cfa?auto=format&fit=crop&w=800&q=75",
-        tag:"🦞 Hải sản" },
-      { time:"20:30",  icon:"🌙", type:"nightlife", title:"Chợ Đêm & Z Beach Cafe",
-        desc:"Dạo chợ đêm sầm uất, mua sắm đặc sản và lưu niệm. Kết thúc đêm tại Z Beach Cafe với nhạc sống và view biển đêm lãng mạn.",
-        img:"https://images.unsplash.com/photo-1528360983277-13d401cdc186?auto=format&fit=crop&w=800&q=75",
-        tag:"🌃 Đêm Nha Trang" },
-    ]
-  },
-  {
-    label: "Ngày 2", emoji: "🌊",
-    date: "Thứ Tư · 29 tháng 4 năm 2026",
-    acts: [
-      { time:"8:00–9:00", icon:"🍜", type:"food",     title:"Ăn sáng: Bánh Canh Chả Cá",
-        desc:"Khởi đầu ngày mới với tô bánh canh chả cá Nha Trang nóng hổi, đậm đà — đặc sản sáng không nên bỏ lỡ.",
-        img:"https://images.unsplash.com/photo-1569050467447-ce54b3bbc37d?auto=format&fit=crop&w=800&q=75",
-        tag:"🍜 Bữa sáng" },
-      { time:"9:00",      icon:"⛰️", type:"landmark", title:"Đèo Lương Sơn & Hang Heo",
-        desc:"Chinh phục đèo Lương Sơn với cảnh núi non hùng vĩ, rồi khám phá hang Heo bí ẩn với hàng trăm nhũ đá kỳ ảo.",
-        img:"https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=800&q=75",
-        tag:"⛰️ Thiên nhiên" },
-      { time:"~10:30",    icon:"🏖️", type:"beach",    title:"Marina Beach",
-        desc:"Khám phá bãi biển Marina hoang sơ và đẹp mê hồn — nước biển trong vắt như pha lê, cát trắng tinh mịn, rất ít người.",
-        img:"https://images.unsplash.com/photo-1548574505-5e239809ee19?auto=format&fit=crop&w=800&q=75",
-        tag:"🏖️ Hoang sơ" },
-      { time:"12:00",     icon:"🍽️", type:"food",     title:"Ăn trưa",
-        desc:"Nghỉ ngơi và thưởng thức bữa trưa tại nhà hàng địa phương với các món đặc sản miền biển.",
-        img:null },
-      { time:"~12:30",    icon:"🛒", type:"shopping",  title:"Chợ Địa Phương",
-        desc:"Ghé thăm chợ địa phương — mua đặc sản, tôm khô, mực khô, yến sào và đồ lưu niệm xinh xắn.",
-        img:"https://images.unsplash.com/photo-1555400038-63f5ba517a47?auto=format&fit=crop&w=800&q=75",
-        tag:"🛒 Mua sắm" },
-      { time:"13:00",     icon:"🚕", type:"transit",   title:"Taxi về Cam Ranh",
-        desc:"Di chuyển từ Nha Trang đến Cam Ranh (khoảng 40km, ~45 phút). Bắt đầu phần sang trọng của chuyến đi.",
-        img:null },
-      { time:"14:00",     icon:"🌟", type:"hotel",     title:"Check-in Radisson Blu Resort ★★★★★",
-        desc:"Nhận phòng tại khu nghỉ dưỡng Radisson Blu 5 sao — một trong những resort đẳng cấp nhất tại bờ biển Cam Ranh.",
-        img:"https://images.unsplash.com/photo-1582719508461-905c673771fd?auto=format&fit=crop&w=800&q=75",
-        tag:"🏨 5 sao" },
-      { time:"15:00",     icon:"🌊", type:"beach",     title:"Ra biển Cam Ranh",
-        desc:"Tắm biển tại bãi biển riêng tư của resort, nước biển trong xanh không tì vết, vắng người và yên bình tuyệt đối.",
-        img:"https://images.unsplash.com/photo-1537953773345-d172ccf13cf1?auto=format&fit=crop&w=800&q=75",
-        tag:"🌊 Biển riêng" },
-      { time:"17:00",     icon:"🍹", type:"food",      title:"Cocktail & Bánh Ngọt Miễn Phí",
-        desc:"Tận hưởng welcome drink — cocktail nhiệt đới và bánh ngọt complimentary tại sky lounge nhìn ra biển hoàng hôn.",
-        img:"https://images.unsplash.com/photo-1514362545857-3bc16c4c7d1b?auto=format&fit=crop&w=800&q=75",
-        tag:"🍹 Free amenity" },
-      { time:"18:00",     icon:"🚿", type:"rest",      title:"Về phòng tắm rửa & thư giãn",
-        desc:"Nghỉ ngơi trong căn phòng sang trọng nhìn ra biển, chuẩn bị cho bữa tối fine-dining.",
-        img:null },
-      { time:"19:00",     icon:"🍽️", type:"food",      title:"Ăn tối tại Nhà Hàng Resort",
-        desc:"Thưởng thức bữa tối fine-dining tại nhà hàng resort với tầm nhìn ra biển đêm lung linh huyền ảo.",
-        img:"https://images.unsplash.com/photo-1414235077428-338989a2e8c0?auto=format&fit=crop&w=800&q=75",
-        tag:"🍷 Fine dining" },
-    ]
-  },
-  {
-    label: "Ngày 3", emoji: "🏠",
-    date: "Thứ Năm · 30 tháng 4 năm 2026",
-    acts: [
-      { time:"8:00",   icon:"🍳", type:"food",    title:"Ăn sáng Buffet tại Resort",
-        desc:"Thưởng thức buffet sáng đẳng cấp 5 sao với hàng chục lựa chọn Á–Âu, view biển buổi sáng đẹp mê mẩn.",
-        img:"https://images.unsplash.com/photo-1556909114-f6e7ad7d3136?auto=format&fit=crop&w=800&q=75",
-        tag:"🍳 Buffet" },
-      { time:"9:00",   icon:"📸", type:"leisure", title:"Chụp ảnh tự do",
-        desc:"Khám phá khuôn viên resort rộng lớn và ghi lại những khoảnh khắc đẹp — từ sân vườn nhiệt đới đến bãi biển lúc bình minh.",
-        img:"https://images.unsplash.com/photo-1499793983690-e29da59ef1c2?auto=format&fit=crop&w=800&q=75",
-        tag:"📸 Check-in" },
-      { time:"10:00",  icon:"🏊", type:"leisure", title:"Bể Bơi Vô Cực (Infinity Pool)",
-        desc:"Thư giãn và bơi lội tại hồ bơi vô cực tuyệt đẹp nhìn ra biển rộng — trải nghiệm không thể quên tại Cam Ranh.",
-        img:"https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?auto=format&fit=crop&w=800&q=75",
-        tag:"🏊 Infinity pool" },
-      { time:"12:00",  icon:"🧳", type:"hotel",   title:"Check-out & Gửi đồ",
-        desc:"Trả phòng nhưng gửi lại hành lý để tiếp tục tận hưởng resort cho đến khi ra sân bay.",
-        img:null },
-      { time:"12:30",  icon:"🍱", type:"food",    title:"Ăn trưa cuối chuyến",
-        desc:"Bữa trưa cuối cùng — tận hưởng từng khoảnh khắc trước khi lên đường trở về.",
-        img:null },
-      { time:"14:00",  icon:"🎯", type:"leisure", title:"Vui chơi tự do trong Resort",
-        desc:"Khám phá các tiện ích còn lại: beach volleyball, kayak, spa, gym — hoặc đơn giản là nằm thư giãn ngắm biển.",
-        img:"https://images.unsplash.com/photo-1520250497591-112f2f40a3f4?auto=format&fit=crop&w=800&q=75",
-        tag:"🎯 Tự do" },
-      { time:"17:00",  icon:"🚗", type:"transit", title:"Ra sân bay Cam Ranh",
-        desc:"Di chuyển từ resort đến sân bay quốc tế Cam Ranh, gói ghém những kỷ niệm đẹp trở về nhà.",
-        img:null },
-      { time:"18:20",  icon:"✈️", type:"transit", title:"Bay về Hà Nội",
-        desc:"Lên máy bay trở về Hà Nội, mang theo đầy ắp kỷ niệm và tâm hồn được nạp đầy năng lượng.",
-        img:"https://images.unsplash.com/photo-1477959858617-67f85cf4f1df?auto=format&fit=crop&w=800&q=75",
-        tag:"✈️ Bay về" },
-      { time:"20:10",  icon:"🏠", type:"transit", title:"Hạ cánh tại Hà Nội · Kết thúc hành trình",
-        desc:"An toàn về đến Thủ đô. Kết thúc hành trình 3N2Đ đáng nhớ tại Nha Trang – Cam Ranh. Hẹn gặp lại lần sau! 🌊",
-        img:null },
-    ]
-  }
-];
-
-/* ===== RENDER ===== */
-function renderAll() {
-  DAYS.forEach((day, di) => {
-    const sec = document.getElementById(`d${di}`);
-
-    let html = `
-      <div class="day-header">
-        <div class="day-title">${day.emoji} ${day.label}</div>
-        <div class="day-date">${day.date}</div>
+  <!-- ======================================================
+       DAY 1 — 28/04 — NHA TRANG
+  ====================================================== -->
+  <section class="day-section" id="day1">
+    <div class="day-header">
+      <div class="day-stamp">
+        <span class="stamp-label">Ngày</span>
+        <span class="stamp-num">01</span>
+        <span class="stamp-date">28 / 04</span>
       </div>
-      <div class="tl">
-    `;
+      <div class="day-title-group">
+        <div class="day-overtitle">✦ Thứ Ba &nbsp;·&nbsp; Điểm Đến Đầu Tiên ✦</div>
+        <h2 class="day-title">Nha Trang</h2>
+        <p class="day-subtitle">Chạm chân đến thành phố biển xanh</p>
+      </div>
+      <div class="day-badge">Khám phá<br>thành phố</div>
+    </div>
 
-    day.acts.forEach((a, ai) => {
-      const hasImg = !!a.img;
-      const delay = ai * 0.06;
-      html += `
-        <div class="ti" style="animation-delay:${delay}s">
-          <div class="ti-time">${a.time}</div>
-          <div class="tc" data-t="${a.type}">
-            ${hasImg ? `
-              <div class="img-wrap" id="iw-${di}-${ai}">
-                <img src="${a.img}" alt="${a.title}" loading="lazy"
-                     onload="document.getElementById('iw-${di}-${ai}').classList.add('ok')"
-                     onerror="this.closest('.img-wrap').style.display='none'">
-                ${a.tag ? `<div class="img-tag">${a.tag}</div>` : ''}
-              </div>` : ''}
-            <div class="cb">
-              <div class="ct">
-                <span class="ci">${a.icon}</span>
-                <span class="cn">${a.title}</span>
-              </div>
-              <p class="cd">${a.desc}</p>
-            </div>
+    <div class="day-body">
+      <!-- TIMELINE -->
+      <div class="timeline">
+
+        <div class="t-entry highlight">
+          <div class="t-time">✈ &nbsp;05:45</div>
+          <div class="t-title">Cất Cánh Từ Hà Nội</div>
+          <div class="t-desc">Hành trình bắt đầu từ sân bay Nội Bài — chiếc vé máy bay trong tay, trái tim đầy háo hức hướng về phía Nam.</div>
+        </div>
+
+        <div class="t-entry">
+          <div class="t-time">07:35</div>
+          <div class="t-title">Hạ Cánh Tại Nha Trang</div>
+          <div class="t-desc">Đón chào bầu trời trong xanh và làn gió biển mặn mòi đặc trưng của thành phố biển.</div>
+        </div>
+
+        <div class="t-entry">
+          <div class="t-time">09:00</div>
+          <div class="t-title">Về Khách Sạn · Ăn Sáng</div>
+          <div class="t-desc">Gửi đồ, thuê xe máy và bắt đầu ngày khám phá đầu tiên đầy năng lượng.</div>
+        </div>
+
+        <div class="t-entry highlight">
+          <div class="t-time">🏛 &nbsp;10:00</div>
+          <div class="t-title">Tháp Bà Po Nagar</div>
+          <div class="t-desc">Kỳ quan kiến trúc Chăm Pa nghìn tuổi, sừng sững trên đồi nhìn xuống cửa sông Cái — chứng nhân lịch sử của vùng đất này.</div>
+        </div>
+
+        <div class="t-entry">
+          <div class="t-time">— Tiếp theo</div>
+          <div class="t-title">Hòn Chồng</div>
+          <div class="t-desc">Những tảng đá khổng lồ xếp chồng kỳ thú bên bờ biển, nơi sóng biển vỗ về suốt nghìn năm.</div>
+        </div>
+
+        <div class="t-entry">
+          <div class="t-time">— Tiếp theo</div>
+          <div class="t-title">Chùa Long Sơn</div>
+          <div class="t-desc">Tượng Phật Thích Ca trắng tinh ngồi uy nghi trên đỉnh đồi, mang lại cảm giác bình an trong tâm hồn.</div>
+        </div>
+
+        <div class="t-entry">
+          <div class="t-time">🍜 &nbsp;12:00</div>
+          <div class="t-title">Ăn Trưa — Cơm Gà &amp; Nem Nướng</div>
+          <div class="t-desc">Thưởng thức Cơm gà Nha Trang đặc trưng hoặc Nem nướng — hương vị địa phương không thể bỏ qua.</div>
+        </div>
+
+        <div class="t-entry">
+          <div class="t-time">13:00</div>
+          <div class="t-title">Nghỉ Ngơi Tại Phòng</div>
+          <div class="t-desc">Lấy lại năng lượng sau buổi sáng khám phá thành phố dưới nắng hè.</div>
+        </div>
+
+        <div class="t-entry highlight">
+          <div class="t-time">🌊 &nbsp;15:00</div>
+          <div class="t-title">Ra Biển Nha Trang</div>
+          <div class="t-desc">Thả mình vào làn nước biển trong xanh, tận hưởng ánh nắng vàng chiều tà trên bãi cát trắng mịn dài tít tắp.</div>
+        </div>
+
+        <div class="t-entry">
+          <div class="t-time">18:00</div>
+          <div class="t-title">Về Khách Sạn Tắm Rửa</div>
+          <div class="t-desc">Chuẩn bị cho một buổi tối thú vị tại thành phố biển rực rỡ.</div>
+        </div>
+
+        <div class="t-entry highlight">
+          <div class="t-time">🦞 &nbsp;19:00</div>
+          <div class="t-title">Ăn Tối Hải Sản</div>
+          <div class="t-desc">Bữa tối hải sản tươi ngon vừa chế biến từ biển khơi — tôm hùm, mực nướng, ghẹ hấp theo hương vị Nha Trang.</div>
+        </div>
+
+        <div class="t-entry">
+          <div class="t-time">🌙 &nbsp;Tối</div>
+          <div class="t-title">Chợ Đêm &amp; Z Beach Cafe</div>
+          <div class="t-desc">Dạo chơi chợ đêm sầm uất, sau đó ngồi nhâm nhi cafe tại Z Beach — nhìn ra mặt biển đêm lung linh ánh đèn màu.</div>
+        </div>
+
+      </div><!-- /timeline -->
+
+      <!-- PHOTOS -->
+      <div class="photo-col">
+        <div class="photo-row">
+          <div class="polaroid pol-md" style="--r:-2.5deg">
+            <img src="images/image1.png" alt="Tháp Bà Po Nagar" loading="lazy">
+            <div class="pol-caption">Tháp Bà Po Nagar</div>
+          </div>
+          <div class="polaroid pol-md" style="--r:3deg">
+            <img src="images/image2.png" alt="Hòn Chồng" loading="lazy">
+            <div class="pol-caption">Hòn Chồng</div>
           </div>
         </div>
-      `;
+        <div class="photo-row">
+          <div class="polaroid pol-md" style="--r:-1.5deg">
+            <img src="images/image3.png" alt="Chùa Long Sơn" loading="lazy">
+            <div class="pol-caption">Chùa Long Sơn</div>
+          </div>
+          <div class="polaroid pol-md" style="--r:2deg">
+            <img src="images/image4.png" alt="Biển Nha Trang" loading="lazy">
+            <div class="pol-caption">Biển Nha Trang</div>
+          </div>
+        </div>
+        <div class="photo-row">
+          <div class="polaroid pol-lg" style="--r:-1deg">
+            <img src="images/image5.png" alt="Chợ Đêm Nha Trang" loading="lazy">
+            <div class="pol-caption">Chợ Đêm &amp; Z Beach Cafe</div>
+          </div>
+        </div>
+      </div><!-- /photo-col -->
+
+    </div><!-- /day-body -->
+  </section>
+
+  <!-- DIVIDER -->
+  <div class="divider">
+    <div class="div-line"></div>
+    <span class="div-orn">✦ ✦ ✦</span>
+    <div class="div-line"></div>
+  </div>
+
+  <!-- ======================================================
+       DAY 2 — 29/04 — NHA TRANG → CAM RANH
+  ====================================================== -->
+  <section class="day-section" id="day2">
+    <div class="day-header">
+      <div class="day-stamp" style="transform:rotate(2deg)">
+        <span class="stamp-label">Ngày</span>
+        <span class="stamp-num">02</span>
+        <span class="stamp-date">29 / 04</span>
+      </div>
+      <div class="day-title-group">
+        <div class="day-overtitle">✦ Thứ Tư &nbsp;·&nbsp; Hành Trình Khám Phá ✦</div>
+        <h2 class="day-title">Nha Trang <span style="font-size:0.6em;font-style:normal">›</span> <em>Cam Ranh</em></h2>
+        <p class="day-subtitle">Vượt đèo, khám phá rồi nghỉ dưỡng sang trọng</p>
+      </div>
+      <div class="day-badge">Resort<br>Radisson</div>
+    </div>
+
+    <div class="day-body">
+      <!-- TIMELINE -->
+      <div class="timeline">
+
+        <div class="t-entry">
+          <div class="t-time">🍜 &nbsp;08:00 — 09:00</div>
+          <div class="t-title">Ăn Sáng Bánh Canh</div>
+          <div class="t-desc">Bắt đầu ngày mới với tô bánh canh chả cá Nha Trang đậm đà — đặc sản không thể bỏ qua khi đến đây.</div>
+        </div>
+
+        <div class="t-entry highlight">
+          <div class="t-time">🏔 &nbsp;09:00</div>
+          <div class="t-title">Đèo Lương Sơn &amp; Hang Heo</div>
+          <div class="t-desc">Vượt qua đèo hùng vĩ với tầm nhìn ra biển xanh bát ngát. Ghé thăm Hang Heo — hang động đá vôi ven biển độc đáo ẩn mình giữa núi rừng.</div>
+        </div>
+
+        <div class="t-entry highlight">
+          <div class="t-time">🏖 &nbsp;— Tiếp theo</div>
+          <div class="t-title">Marina Beach</div>
+          <div class="t-desc">Bãi biển hoang sơ, nước trong xanh như ngọc bích, không khí yên tĩnh và bình yên — hoàn toàn khác biệt so với Nha Trang nhộn nhịp.</div>
+        </div>
+
+        <div class="t-entry">
+          <div class="t-time">🍽 &nbsp;12:00</div>
+          <div class="t-title">Ăn Trưa</div>
+          <div class="t-desc">Thưởng thức bữa trưa tại nhà hàng địa phương, nếm những món ăn mang hương vị biển miền Trung đặc trưng.</div>
+        </div>
+
+        <div class="t-entry">
+          <div class="t-time">🛒 &nbsp;— Sau đó</div>
+          <div class="t-title">Chợ Địa Phương</div>
+          <div class="t-desc">Khám phá chợ địa phương, mua sắm đặc sản hay đơn giản là tận hưởng không khí chợ quê thân thuộc.</div>
+        </div>
+
+        <div class="t-entry">
+          <div class="t-time">🚕 &nbsp;13:00</div>
+          <div class="t-title">Taxi Về Cam Ranh</div>
+          <div class="t-desc">Di chuyển về bán đảo Cam Ranh — vùng đất của những resort sang trọng bên biển xanh thanh bình.</div>
+        </div>
+
+        <div class="t-entry highlight">
+          <div class="t-time">🏨 &nbsp;14:00</div>
+          <div class="t-title">Check-in Radisson Resort</div>
+          <div class="t-desc">Nghỉ dưỡng tại Radisson Blu Resort Cam Ranh — một trong những resort đẳng cấp nhất bên bờ biển tuyệt đẹp của bán đảo Cam Ranh.</div>
+        </div>
+
+        <div class="t-entry">
+          <div class="t-time">🌊 &nbsp;15:00</div>
+          <div class="t-title">Ra Biển Cam Ranh</div>
+          <div class="t-desc">Biển Cam Ranh trong xanh, bãi cát trắng mịn, làn nước êm ả và bình yên đến lạ lùng.</div>
+        </div>
+
+        <div class="t-entry highlight">
+          <div class="t-time">🍹 &nbsp;17:00</div>
+          <div class="t-title">Cocktail &amp; Bánh Ngọt Miễn Phí</div>
+          <div class="t-desc">Thư giãn tại pool bar của resort, thưởng thức cocktail và bánh ngọt free của resort trong khi ngắm hoàng hôn rực rỡ trên biển.</div>
+        </div>
+
+        <div class="t-entry">
+          <div class="t-time">18:00</div>
+          <div class="t-title">Về Phòng Tắm Rửa</div>
+          <div class="t-desc">Nghỉ ngơi và chuẩn bị cho bữa tối đêm thứ hai tại resort.</div>
+        </div>
+
+        <div class="t-entry">
+          <div class="t-time">🍽 &nbsp;19:00</div>
+          <div class="t-title">Ăn Tối</div>
+          <div class="t-desc">Bữa tối tại nhà hàng resort với thực đơn phong phú, tận hưởng không khí lãng mạn của đêm biển Cam Ranh dưới ánh sao.</div>
+        </div>
+
+      </div><!-- /timeline -->
+
+      <!-- PHOTOS DAY 2 -->
+      <div class="photo-col">
+        <div class="photo-row">
+          <div class="polaroid pol-md" style="--r:2.5deg">
+            <img src="images/image6.png" alt="Đèo Lương Sơn" loading="lazy">
+            <div class="pol-caption">Đèo Lương Sơn</div>
+          </div>
+          <div class="polaroid pol-md" style="--r:-2.5deg">
+            <img src="images/image7.png" alt="Marina Beach" loading="lazy">
+            <div class="pol-caption">Marina Beach</div>
+          </div>
+        </div>
+        <div class="photo-row">
+          <div class="polaroid pol-lg" style="--r:1deg">
+            <img src="images/image8.png" alt="Radisson Resort Cam Ranh" loading="lazy">
+            <div class="pol-caption">Radisson Resort Cam Ranh</div>
+          </div>
+        </div>
+        <div class="photo-row">
+          <div class="polaroid pol-md" style="--r:-1.5deg">
+            <img src="images/image9.png" alt="Biển Cam Ranh" loading="lazy">
+            <div class="pol-caption">Biển Cam Ranh</div>
+          </div>
+          <div class="polaroid pol-md" style="--r:2deg">
+            <img src="images/image10.png" alt="Hoàng Hôn" loading="lazy">
+            <div class="pol-caption">Hoàng Hôn Cam Ranh</div>
+          </div>
+        </div>
+      </div>
+
+    </div><!-- /day-body -->
+  </section>
+
+  <!-- DIVIDER -->
+  <div class="divider">
+    <div class="div-line"></div>
+    <span class="div-orn">✦ ✦ ✦</span>
+    <div class="div-line"></div>
+  </div>
+
+  <!-- ======================================================
+       DAY 3 — 30/04 — CAM RANH → HÀ NỘI
+  ====================================================== -->
+  <section class="day-section" id="day3">
+    <div class="day-header">
+      <div class="day-stamp" style="transform:rotate(-1.5deg)">
+        <span class="stamp-label">Ngày</span>
+        <span class="stamp-num">03</span>
+        <span class="stamp-date">30 / 04</span>
+      </div>
+      <div class="day-title-group">
+        <div class="day-overtitle">✦ Thứ Năm &nbsp;·&nbsp; Ngày Trở Về ✦</div>
+        <h2 class="day-title">Cam Ranh</h2>
+        <p class="day-subtitle">Sáng cuối bên biển, rồi bay về Thủ đô</p>
+      </div>
+      <div class="day-badge">Ngày<br>Cuối</div>
+    </div>
+
+    <div class="day-body">
+      <!-- TIMELINE -->
+      <div class="timeline">
+
+        <div class="t-entry highlight">
+          <div class="t-time">🌅 &nbsp;08:00</div>
+          <div class="t-title">Buffet Sáng</div>
+          <div class="t-desc">Thưởng thức bữa sáng buffet sang trọng tại resort — khởi đầu hoàn hảo cho ngày cuối của hành trình.</div>
+        </div>
+
+        <div class="t-entry">
+          <div class="t-time">📸 &nbsp;— Sau đó</div>
+          <div class="t-title">Chụp Ảnh Tự Do</div>
+          <div class="t-desc">Lưu giữ những khoảnh khắc đẹp nhất của chuyến đi — từ góc biển yên bình đến lối đi xanh rợp bóng cây trong resort.</div>
+        </div>
+
+        <div class="t-entry highlight">
+          <div class="t-time">🏊 &nbsp;— Tiếp theo</div>
+          <div class="t-title">Bể Bơi Resort</div>
+          <div class="t-desc">Thả mình vào hồ bơi vô cực nhìn thẳng ra biển xanh — khoảnh khắc hoàn hảo để khép lại kỳ nghỉ đáng nhớ.</div>
+        </div>
+
+        <div class="t-entry">
+          <div class="t-time">12:00</div>
+          <div class="t-title">Check-out &amp; Gửi Đồ</div>
+          <div class="t-desc">Hoàn thành thủ tục trả phòng, gửi hành lý tại reception để tận hưởng những giờ cuối cùng.</div>
+        </div>
+
+        <div class="t-entry">
+          <div class="t-time">🍽 &nbsp;— Tiếp theo</div>
+          <div class="t-title">Ăn Trưa</div>
+          <div class="t-desc">Bữa trưa cuối trong hành trình — có thể tại nhà hàng resort hoặc một quán ăn địa phương gần đó.</div>
+        </div>
+
+        <div class="t-entry">
+          <div class="t-time">14:00 — 17:00</div>
+          <div class="t-title">Tự Do Trong Resort</div>
+          <div class="t-desc">Những giờ cuối cùng hoàn toàn tự do — đi dạo bãi biển, ngồi đọc sách hay đơn giản nhìn sóng vỗ bờ thật lâu...</div>
+        </div>
+
+        <div class="t-entry">
+          <div class="t-time">17:00</div>
+          <div class="t-title">Ra Sân Bay Cam Ranh</div>
+          <div class="t-desc">Di chuyển đến sân bay quốc tế Cam Ranh, mang theo hành trang đầy ắp những kỷ niệm ngọt ngào.</div>
+        </div>
+
+        <div class="t-entry highlight">
+          <div class="t-time">✈ &nbsp;18:20</div>
+          <div class="t-title">Bay Về Hà Nội</div>
+          <div class="t-desc">Cất cánh từ Cam Ranh, nhìn xuống vùng biển xanh lần cuối trước khi đám mây che khuất — hẹn gặp lại, Nha Trang!</div>
+        </div>
+
+        <div class="t-entry">
+          <div class="t-time">✈ &nbsp;20:10</div>
+          <div class="t-title">Hạ Cánh Tại Hà Nội · Kết Thúc Hành Trình</div>
+          <div class="t-desc">Trở về Thủ đô trong lòng đầy ắp những kỷ niệm ngọt ngào của chuyến hành trình Nha Trang — Cam Ranh khó quên.</div>
+        </div>
+
+      </div><!-- /timeline -->
+
+      <!-- PHOTOS DAY 3 -->
+      <div class="photo-col">
+        <div class="photo-row">
+          <div class="polaroid pol-lg" style="--r:-1.5deg">
+            <img src="images/image11.png" alt="Buffet Sáng" loading="lazy">
+            <div class="pol-caption">Buffet Sáng Tại Resort</div>
+          </div>
+        </div>
+        <div class="photo-row">
+          <div class="polaroid pol-md" style="--r:2deg">
+            <img src="images/image12.png" alt="Bể Bơi Vô Cực" loading="lazy">
+            <div class="pol-caption">Hồ Bơi Vô Cực</div>
+          </div>
+          <div class="polaroid pol-md" style="--r:-2deg">
+            <img src="images/image13.png" alt="Sáng Cuối Bên Biển" loading="lazy">
+            <div class="pol-caption">Sáng Cuối Bên Biển</div>
+          </div>
+        </div>
+        <div class="photo-row">
+          <div class="polaroid pol-lg" style="--r:1deg">
+            <img src="images/image14.png" alt="Bay Về Hà Nội" loading="lazy">
+            <div class="pol-caption">Bay Về · Hẹn Gặp Lại!</div>
+          </div>
+        </div>
+      </div>
+
+    </div><!-- /day-body -->
+  </section>
+
+</main><!-- /journey -->
+
+<!-- ============================================================
+     FOOTER
+============================================================ -->
+<footer class="footer">
+
+  <!-- Vintage compass seal -->
+  <svg class="footer-seal" viewBox="0 0 200 200" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <circle cx="100" cy="100" r="92" stroke="#B8933A" stroke-width="1.5"/>
+    <circle cx="100" cy="100" r="78" stroke="#B8933A" stroke-width="0.8" stroke-dasharray="3 6"/>
+    <circle cx="100" cy="100" r="52" stroke="#B8933A" stroke-width="1"/>
+    <circle cx="100" cy="100" r="30" stroke="#B8933A" stroke-width="0.8"/>
+    <line x1="100" y1="8"   x2="100" y2="192" stroke="#B8933A" stroke-width="1"/>
+    <line x1="8"   y1="100" x2="192" y2="100" stroke="#B8933A" stroke-width="1"/>
+    <line x1="35"  y1="35"  x2="165" y2="165" stroke="#B8933A" stroke-width="0.6" stroke-dasharray="2 5"/>
+    <line x1="165" y1="35"  x2="35"  y2="165" stroke="#B8933A" stroke-width="0.6" stroke-dasharray="2 5"/>
+    <polygon points="100,10 95,100 100,68 105,100" fill="#B8933A"/>
+    <polygon points="100,190 95,100 100,132 105,100" fill="#B8933A" opacity="0.45"/>
+    <polygon points="190,100 100,95 132,100 100,105" fill="#B8933A" opacity="0.45"/>
+    <polygon points="10,100 100,95 68,100 100,105"  fill="#B8933A" opacity="0.6"/>
+    <text x="100" y="27"  text-anchor="middle" font-size="13" font-family="Georgia" font-weight="bold" fill="#B8933A">N</text>
+    <text x="100" y="182" text-anchor="middle" font-size="10" font-family="Georgia" fill="#B8933A">S</text>
+    <text x="178" y="105" text-anchor="middle" font-size="10" font-family="Georgia" fill="#B8933A">E</text>
+    <text x="20"  y="105" text-anchor="middle" font-size="10" font-family="Georgia" fill="#B8933A">W</text>
+    <circle cx="100" cy="100" r="6" fill="#B8933A"/>
+  </svg>
+
+  <p class="footer-quote">
+    "Đi để hiểu, đi để yêu thêm,<br>
+    đi để trở về với trái tim đầy ắp những kỷ niệm không thể phai mờ..."
+  </p>
+
+  <p class="footer-route">Nha Trang &nbsp;·&nbsp; Cam Ranh &nbsp;·&nbsp; 28 — 30 Tháng 4, 2026</p>
+
+  <div class="footer-hr"></div>
+
+  <p class="made-by">Made by Cao Đức</p>
+
+</footer>
+
+<!-- ============================================================
+     SCROLL ANIMATION SCRIPT
+============================================================ -->
+<script>
+  // Intersection Observer for timeline entries + polaroids
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('vis');
+      }
     });
+  }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
 
-    html += '</div>';
-    sec.innerHTML = html;
+  // Observe timeline entries with staggered delay
+  document.querySelectorAll('.t-entry').forEach((el, i) => {
+    el.style.transitionDelay = `${(i % 8) * 0.07}s`;
+    observer.observe(el);
   });
-}
 
-function showDay(idx) {
-  document.querySelectorAll('.ds').forEach((s, i) => s.classList.toggle('active', i === idx));
-  document.querySelectorAll('.db').forEach((b, i) => b.classList.toggle('active', i === idx));
-}
+  // Observe polaroids with staggered delay
+  document.querySelectorAll('.polaroid').forEach((el, i) => {
+    el.style.animationDelay = `${(i % 5) * 0.12}s`;
+    observer.observe(el);
+  });
 
-/* ===== PARTICLES ===== */
-function spawnParticles() {
-  const c = document.getElementById('pts');
-  for (let i = 0; i < 22; i++) {
-    const p = document.createElement('div');
-    const s = 2 + Math.random() * 4;
-    p.className = 'p';
-    p.style.cssText = `
-      left:${Math.random()*100}%;
-      bottom:${Math.random()*60+5}%;
-      width:${s}px; height:${s}px;
-      animation-duration:${4+Math.random()*6}s;
-      animation-delay:${Math.random()*6}s;
-      opacity:0;
-    `;
-    c.appendChild(p);
-  }
-}
-
-/* ===== SCROLL REVEAL ===== */
-function initReveal() {
-  const obs = new IntersectionObserver(entries => {
-    entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
-  }, { threshold: 0.1 });
-  document.querySelectorAll('.reveal').forEach(el => obs.observe(el));
-}
-
-/* ===== INIT ===== */
-renderAll();
-spawnParticles();
-document.addEventListener('DOMContentLoaded', initReveal);
-setTimeout(initReveal, 100);
+  // Smooth parallax on hero compass decorations
+  const compasses = document.querySelectorAll('.compass-deco');
+  window.addEventListener('scroll', () => {
+    const y = window.scrollY;
+    compasses.forEach((c, i) => {
+      c.style.transform = `rotate(${y * 0.04 * (i % 2 === 0 ? 1 : -1)}deg)`;
+    });
+  }, { passive: true });
 </script>
+
 </body>
 </html>
